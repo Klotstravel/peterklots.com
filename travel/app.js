@@ -33,7 +33,7 @@ const shown=()=>FLIGHTS.filter(f=>year=='all'||f[0].startsWith(year));
 function allYears(){const s=new Set(FY);Object.values(edits).forEach(e=>(e.trips||[]).forEach(t=>s.add(t.date.slice(0,4))));return[...s].sort().reverse()}
 function top_(){
   const f=shown(),km=f.reduce((s,x)=>s+x[3],0),n=COUNTRIES.filter(c=>been(c[0])).length;
-  $('s1').textContent=f.length;$('l1').textContent=pl(f.length,'перелёт','перелёта','перелётов');$('s2').textContent=nf(km);$('s3').textContent=n;const nw=year=='all'?0:fresh(year);$('nw').hidden=!nw;$('s5').textContent='+'+nw;$('l5').textContent=pl(nw,'новая страна','новые страны','новых стран');$('s4').textContent=(km/40075).toFixed(1).replace('.',',');
+  $('s1').textContent=f.length;$('l1').textContent=pl(f.length,'перелёт','перелёта','перелётов');$('s2').textContent=nf(km);$('s3').textContent=n;const nw=year=='all'?0:fresh(year);$('nw').hidden=year=='all';document.querySelector('.st').classList.toggle('y',year!='all');$('s5').textContent=nw?'+'+nw:'0';$('l5').textContent=pl(nw,'новая страна','новые страны','новых стран');$('s4').textContent=(km/40075).toFixed(1).replace('.',',');
   const box=$('years').firstElementChild,x=box.scrollLeft;
   box.innerHTML=['all',...allYears()].map(y=>`<button class="chip" id="y${esc(y)}" data-y="${esc(y)}" aria-pressed="${y==year}">${y=='all'?'Все годы':esc(y)}</button>`).join('');box.scrollLeft=x;yArr();
 }
@@ -54,20 +54,24 @@ yb.onclick=e=>{if(ym){ym=false;return}const b=e.target.closest('[data-y]');if(b)
 function setYear(y){const was=sel!=null;year=y;sel=null;render();if(was)goHome()}
 
 /* ---------- карта ---------- */
-let W,H,proj,path,world,zoom,svg,g,k=1,k0=1,T0=null; // k0 и T0 - начальный вид карты
+let W,H,proj,path,world,zoom,svg,g,k=1,k0=1,T0=null,km=1,B=null,full=false; // k0 и T0 - начальный вид карты, km - весь мир на экране, B - края суши
 const setHome=()=>{fit(false);T0=d3.zoomTransform($('svg'));k0=T0.k;$('svg').classList.remove('z')};
 const goHome=()=>{if(mapReady&&T0)(matchMedia('(prefers-reduced-motion:reduce)').matches?svg:svg.transition().duration(500)).call(zoom.transform,T0)};
 const miller=()=>d3.geoProjection((x,y)=>[x,1.25*Math.log(Math.tan(Math.PI/4+.4*y))]);
 const xy=c=>proj([AIRPORTS[c][2],AIRPORTS[c][3]]);
 function routes(){const m=new Map;shown().forEach(f=>{const r=[f[1],f[2]].sort(),id=r.join('-'),o=m.get(id)||{id,a:r[0],b:r[1],n:0};o.n++;m.set(id,o)});return[...m.values()]}
 function arc(a,b){let p=xy(a),q=xy(b);if(p[0]>q[0])[p,q]=[q,p];const dx=q[0]-p[0],dy=q[1]-p[1],s=.2;return`M${p}Q${(p[0]+q[0])/2+dy*s},${(p[1]+q[1])/2-dx*s} ${q}`}
+// карта не уезжает за край, а когда помещается целиком, стоит по центру
+function hold(t){const ax=(p,i,V)=>{const a=B[0][i]*t.k,b=B[1][i]*t.k,o=b-a-V;if(o<=0)return V/2-(a+b)/2;const s=Math.min(60,o/2);return Math.max(V-b-s,Math.min(s-a,p))};
+  return d3.zoomIdentity.translate(ax(t.x,0,W),ax(t.y,1,H)).scale(t.k)}
 function initMap(){
   const el=$('svg');W=el.clientWidth;H=el.clientHeight;svg=d3.select(el).attr('viewBox',`0 0 ${W} ${H}`);svg.selectAll('*').remove();
   proj=miller().rotate([-11,0]).scale(W/(2*Math.PI)).translate([W/2,H*.62]);path=d3.geoPath(proj);
   g=svg.append('g');g.append('g').attr('class','L').selectAll('path').data(world).join('path').attr('d',path);
   g.append('path').attr('class','O');g.append('g').attr('class','D');g.append('g').attr('class','A');g.append('g').attr('class','P');svg.append('g').attr('class','T');
-  zoom=d3.zoom().scaleExtent([1,60]).translateExtent([[-W*.1,-H*.5],[W*1.1,H*1.5]])
-    .filter(e=>e.type=='wheel'?e.ctrlKey||e.metaKey:e.type.startsWith('touch')?e.touches.length>1||k>k0*1.05:!e.button)
+  B=path.bounds({type:'FeatureCollection',features:world});km=Math.min(1,(W-16)/(B[1][0]-B[0][0]),(H-16)/(B[1][1]-B[0][1]));
+  zoom=d3.zoom().scaleExtent([km,60]).constrain(hold)
+    .filter(e=>e.type=='wheel'?e.ctrlKey||e.metaKey:e.type.startsWith('touch')?full||e.touches.length>1||k>k0*1.05:!e.button)
     .on('zoom',e=>{k=e.transform.k;g.attr('transform',e.transform);el.classList.toggle('z',k>k0*1.05);scale(e.transform)});
   svg.call(zoom).on('dblclick.zoom',null);
 }
@@ -93,11 +97,19 @@ function drawMap(){
 }
 function mark(){if(!mapReady)return;const id=sel!=null?[FLIGHTS[sel][1],FLIGHTS[sel][2]].sort().join('-'):'';
   g.select('.A').classed('dim',!!id).selectAll('path').attr('class',d=>'a'+(d.id==id?' on':''));g.select('.P').selectAll('circle').classed('on',d=>id.split('-').includes(d.c));}
-const go=(x0,y0,x1,y1,max=14,an=true)=>{const s=Math.max(1,Math.min(max,.84/Math.max((x1-x0)/W,(y1-y0)/H))),t=d3.zoomIdentity.translate(W/2-s*(x0+x1)/2,H/2-s*(y0+y1)/2).scale(s);(an&&!matchMedia('(prefers-reduced-motion:reduce)').matches?svg.transition().duration(600):svg).call(zoom.transform,t)};
-function fit(an,cs){if(!mapReady)return;const p=(cs||pts.map(x=>x.c)).map(xy);if(!p.length)return go(0,0,W,H,1,an);go(d3.min(p,d=>d[0]),d3.min(p,d=>d[1])-8,d3.max(p,d=>d[0]),d3.max(p,d=>d[1]),cs?9:7,an)}
+const go=(x0,y0,x1,y1,max=14,an=true,min=km)=>{const s=Math.max(min,Math.min(max,.84/Math.max((x1-x0)/W,(y1-y0)/H))),t=hold(d3.zoomIdentity.translate(W/2-s*(x0+x1)/2,H/2-s*(y0+y1)/2).scale(s));(an&&!matchMedia('(prefers-reduced-motion:reduce)').matches?svg.transition().duration(600):svg).call(zoom.transform,t)};
+function fit(an,cs){if(!mapReady)return;const p=(cs||[...new Set(FLIGHTS.flatMap(f=>[f[1],f[2]]))]).map(xy);if(!cs&&W<600)return go(B[0][0],B[0][1],B[1][0],B[1][1],km,an);if(!p.length)return go(0,0,W,H,1,an);go(d3.min(p,d=>d[0]),d3.min(p,d=>d[1])-8,d3.max(p,d=>d[0]),d3.max(p,d=>d[1]),cs?9:7,an,cs?km:1)}
 const tip=s=>$('tip').textContent=s||(sel!=null?`${name(FLIGHTS[sel][1])} → ${name(FLIGHTS[sel][2])}, ${nf(FLIGHTS[sel][3])} км`:'');
 const name=c=>AIRPORTS[c][0];
 $('zi').onclick=()=>mapReady&&svg.transition().duration(250).call(zoom.scaleBy,1.7);$('zo').onclick=()=>mapReady&&svg.transition().duration(250).call(zoom.scaleBy,1/1.7);
+/* карта на весь экран: годы сверху, карта под ними */
+let fy_=0;const HB=VIEW&&top===self; // на сайте кнопка «Назад» телефона тоже сворачивает карту
+function setFull(on){if(on==full)return;full=on;if(on)fy_=scrollY;document.documentElement.classList.toggle('full',on);
+  $('fs').setAttribute('aria-expanded',on);$('fs').setAttribute('aria-label',on?'Свернуть карту':'Карта на весь экран');if(!on)scrollTo({top:fy_,behavior:'instant'});yArr()}
+const unfull=()=>HB&&history.state?.full?history.back():setFull(false);
+$('fs').onclick=()=>{if(full)return unfull();if(HB)history.pushState({full:1},'');setFull(true)};
+addEventListener('popstate',()=>setFull(!!history.state?.full));addEventListener('keydown',e=>{if(e.key=='Escape'&&full&&!$('dlg').open)unfull()});
+if(HB&&history.state?.full)history.replaceState(null,'');
 // Заморские территории Франции и Норвегии на карте отдельно от самих стран
 function split(f){const O={250:['gf','gp','mq','re','yt'],578:['sj']}[f.id];if(!O)return[f];const m={},main=[];
   f.geometry.coordinates.forEach(p=>{const c=d3.geoCentroid({type:'Polygon',coordinates:p}),o=O.find(o=>d3.geoDistance(c,DOT[o])<(o=='sj'?.2:.05));o?(m[o]??=[]).push(p):main.push(p)});
@@ -106,7 +118,7 @@ function split(f){const O={250:['gf','gp','mq','re','yt'],578:['sj']}[f.id];if(!
   const r=await fetch('world.json'),rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('wait').textContent=`Загружаю карту: ${Math.round(n/1024)} КБ`}
   const t=JSON.parse(await new Blob(ch).text());world=topojson.feature(t,t.objects.countries).features.filter(f=>f.id!='010').flatMap(split);
   initMap();mapReady=true;$('wait').remove();drawMap();setHome();
-  let w=W,h=H;const ro=new ResizeObserver(()=>{const el=$('svg');if(Math.abs(el.clientWidth-w)<2&&Math.abs(el.clientHeight-h)<2)return;w=el.clientWidth;h=el.clientHeight;initMap();drawMap();setHome()});ro.observe($('svg'));
+  let w=W,h=H;const ro=new ResizeObserver(()=>{const el=$('svg');if(Math.abs(el.clientWidth-w)<2&&Math.abs(el.clientHeight-h)<2)return;w=el.clientWidth;h=el.clientHeight;initMap();drawMap();setHome();if(sel!=null)fit(false,[FLIGHTS[sel][1],FLIGHTS[sel][2]])});ro.observe($('svg'));
 }catch(e){console.error(e);$('wait')&&($('wait').textContent='Карта не загрузилась. Обновите страницу.')}})();
 
 /* ---------- где был ---------- */
@@ -120,11 +132,9 @@ function drawBeen(){
     return`<li><button data-c="${c[0]}">${flag(c[0])}<b>${c[1]}</b><small>${esc(s).replace(/ \(/,', (').split(', ').map((x,i,l)=>`<span>${x}${i<l.length-1&&!l[i+1].startsWith('(')?',':''}</span>`).join(' ')}</small></button></li>`}).join('')||'<li>В этом году поездок не отмечено.</li>';
 }
 
-/* сворачивание разделов и частей света, выбор запоминается в браузере */
-const FO=(()=>{try{return JSON.parse(localStorage.getItem('folded'))||{}}catch{return{}}})();
-const keep=(k,shut)=>{shut?FO[k]=1:delete FO[k];try{localStorage.setItem('folded',JSON.stringify(FO))}catch{}};
-document.querySelectorAll('.fb').forEach(b=>{const id=b.getAttribute('aria-controls'),set=shut=>{b.setAttribute('aria-expanded',!shut);$(id).hidden=!!shut};
-  set(FO[id]);b.onclick=()=>{const shut=!$(id).hidden;set(shut);keep(id,shut)}});
+/* сворачивание разделов и частей света: при открытии страницы всё свёрнуто */
+const OP=new Set;
+document.querySelectorAll('.fb').forEach(b=>b.onclick=()=>{const e=$(b.getAttribute('aria-controls'));e.hidden=!e.hidden;b.setAttribute('aria-expanded',!e.hidden)});
 const CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
 
 /* ---------- самые длинные ---------- */
@@ -140,7 +150,7 @@ function drawLong(){
 $('lg').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const i=+b.dataset.l;sel=sel===i?null:i;$('lg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.l===sel));$('fl').querySelectorAll('.fr').forEach(x=>x.classList.toggle('on',+x.dataset.i===sel));mark();tip('');if(sel!=null){fit(true,[FLIGHTS[i][1],FLIGHTS[i][2]]);$('map').scrollIntoView({behavior:'smooth',block:'nearest'})}else goHome()};
 
 /* ---------- перелёты ---------- */
-const openY=new Set([FY[FY.length-1]]);
+const openY=new Set;
 // поездки без самолёта: автомобиль, автобус, паром или страна, куда в эти даты не было рейса
 const cof=k=>AIRPORTS[k][1];
 function slot(m){ // дата известна до месяца: ставим внутрь самой долгой зарубежной остановки этого месяца
@@ -170,7 +180,7 @@ $('fl').onclick=e=>{const g=e.target.closest('[data-c]');if(g)return open_(g.dat
 function drawList(){
   const Y=COUNTRIES.filter(c=>status(c[0])=='yes'),st1=Y.filter(c=>c[3]).length,st0=Y.length-st1;$('tot').textContent=Y.length;
   $('tos').textContent=`Из них стран:\u00a0${st1}, территорий:\u00a0${st0}`;
-  const q=$('cq').value.trim().toLowerCase(),shut=p=>!q&&!!FO['p_'+p]; // при поиске всё открыто
+  const q=$('cq').value.trim().toLowerCase(),shut=p=>!q&&!OP.has(p); // при поиске всё открыто
   $('cl').style.minHeight=q?'100vh':''; // чтобы поле поиска не уезжало
   $('cl').innerHTML=Object.entries(PART).map(([p,n])=>{
     const all=COUNTRIES.filter(c=>c[2]==p),s=all.filter(c=>(!q||c[1].toLowerCase().includes(q))&&(filt=='all'||(filt=='yes')==(status(c[0])=='yes')));if(!s.length)return'';
@@ -180,7 +190,7 @@ function drawList(){
 }
 $('cq').oninput=drawList;
 document.querySelector('.tb').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x==b));drawList()};
-$('cl').onclick=$('vl').onclick=e=>{const h=e.target.closest('[data-p]');if(h){const k='p_'+h.dataset.p;keep(k,!FO[k]);drawList();document.querySelector(`[data-p="${h.dataset.p}"] .pb`)?.focus({preventScroll:true});return}
+$('cl').onclick=$('vl').onclick=e=>{const h=e.target.closest('[data-p]');if(h){const k=h.dataset.p;OP.delete(k)||OP.add(k);drawList();document.querySelector(`[data-p="${h.dataset.p}"] .pb`)?.focus({preventScroll:true});return}
   const x=e.target.closest('[data-x]'),c=e.target.closest('[data-c]');
   if(x){const id=x.dataset.x;change(id,{...edits[id],status:status(id)=='yes'?(TRANSIT[id]&&!STAYS[id]?'transit':'no'):'yes'});document.querySelector(`[data-x="${id}"]`)?.focus({preventScroll:true})}else if(c)open_(c.dataset.c)};
 

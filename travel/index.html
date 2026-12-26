@@ -44,12 +44,13 @@ header .home{display:inline-flex;align-items:center;min-height:44px;margin-top:-
 <style>
 header{background:var(--blue);color:#fff;padding-block:clamp(24px,3.5vw,44px) clamp(20px,2.6vw,32px)}
 header h1{font-size:clamp(28px,4.6vw,52px)}
-.st{display:grid;grid-template-columns:1fr 1.5fr 1.3fr 1.25fr 1fr;gap:16px;margin:clamp(18px,2.6vw,32px) 0 0}
-.st div{display:flex;flex-direction:column}
-.st dd{order:-1;margin:0;font:800 clamp(24px,3.8vw,44px)/1.1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{display:grid;grid-template-columns:1.05fr 1.7fr 1.35fr auto;gap:16px;margin:clamp(18px,2.6vw,32px) 0 0}
+.st.y{grid-template-columns:1fr 1.5fr 1.25fr 1fr auto}
+.st div{display:flex;flex-direction:column}.st div:last-child{text-align:right;align-items:flex-end}
+.st dd{order:-1;margin:0;font:800 clamp(24px,3.5vw,44px)/1.1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .st dt{font-size:15px;opacity:.9}
 .st div[hidden]{display:none}
-@media(max-width:760px){.st{grid-template-columns:1.15fr 1.15fr .9fr;max-width:480px;gap:14px 12px}.st div:nth-child(2){grid-column:2/4}.st dt{font-size:clamp(12px,3.35vw,14px);white-space:nowrap}}
+@media(max-width:760px){.st,.st.y{gap:0 8px;margin-top:16px}.st{grid-template-columns:1.1fr 1.5fr 1.1fr auto}.st.y{grid-template-columns:60fr 82fr 56fr 42fr auto}.st dd{font-size:clamp(15px,4.3vw,30px)}.st dt{width:min-content;font-size:clamp(11px,3.1vw,15px);line-height:1.25;margin-top:4px}}
 #years{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 #years .w{min-height:56px;display:flex;gap:3px;overflow-x:auto;padding-block:8px;scrollbar-width:none;user-select:none}
 #years .w::-webkit-scrollbar{display:none}
@@ -63,7 +64,7 @@ header h1{font-size:clamp(28px,4.6vw,52px)}
 #yn{justify-content:flex-end;padding-right:8px!important}#yp{transform:scaleX(-1);justify-content:flex-end;padding-right:8px!important}
 </style>
 <header><div class="w"><a class="home" href="../">Петр Клоц</a><h1>Мои путешествия</h1>
-<dl class="st"><div><dt id="l1">перелётов</dt><dd id="s1">287</dd></div><div><dt>км по воздуху</dt><dd id="s2">591 394</dd></div><div><dt>стран и регионов</dt><dd><span id="s3">70</span></dd></div><div><dt>раз вокруг Земли</dt><dd id="s4">14,8</dd></div><div id="nw" hidden><dt id="l5">новых стран</dt><dd id="s5"></dd></div></dl></div></header>
+<dl class="st"><div><dt id="l1">перелётов</dt><dd id="s1">287</dd></div><div><dt>км по&nbsp;воздуху</dt><dd id="s2">591 394</dd></div><div><dt>стран&nbsp;и регионов</dt><dd><span id="s3">70</span></dd></div><div id="nw" hidden><dt id="l5">новых стран</dt><dd id="s5"></dd></div><div><dt>раз&nbsp;вокруг Земли</dt><dd id="s4">14,8</dd></div></dl></div></header>
 <nav id="years" aria-label="Год"><div class="w"></div><button id="yp" aria-label="Годы левее" hidden></button><button id="yn" aria-label="Годы правее" hidden></button></nav>
 
 <style>
@@ -85,9 +86,19 @@ header h1{font-size:clamp(28px,4.6vw,52px)}
 #tip:empty{display:none}
 #wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
 @media(max-width:640px){.mt,#yp,#yn{display:none!important}#svg{height:62vw!important;min-height:230px}}
+#fs{display:none;position:absolute;right:12px;bottom:12px;height:44px;min-width:44px;padding:0 11px;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:800;font-size:16px}
+#fs svg{width:21px;height:21px;flex:none}#fs span,#fs .b{display:none}
+@media(max-width:640px),(pointer:coarse) and (max-height:500px){#fs{display:flex}#tip{left:12px;bottom:12px;max-width:calc(100% - 80px)}}
+html.full{overflow:hidden;overscroll-behavior:none}
+.full #years{position:fixed;inset:0 0 auto;z-index:51}
+.full #map{position:fixed;inset:57px 0 0;z-index:50;background:var(--bg);border:0}
+.full #svg{height:100%!important;min-height:0;touch-action:none}
+.full .mt,.full #fs .a{display:none!important}
+.full #fs{display:flex;background:var(--blue);color:#fff;border-color:#0000;padding:0 18px;bottom:20px;height:48px}.full #fs span,.full #fs .b{display:block}
+.full #tip{bottom:20px;max-width:calc(100% - 180px)}
 </style>
 <section id="map"><svg id="svg" role="img" aria-label="Карта мира с перелётами"></svg><div id="wait">Загружаю карту</div><div id="tip" role="status"></div>
-<div class="mt"><button id="zo" aria-label="Отдалить">−</button><button id="zi" aria-label="Приблизить">+</button></div></section>
+<div class="mt"><button id="zo" aria-label="Отдалить">−</button><button id="zi" aria-label="Приблизить">+</button></div><button id="fs" aria-expanded="false" aria-label="Карта на весь экран"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>Свернуть</span></button></section>
 
 <style>
 .vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:4px 28px;margin:24px 0 0;padding:0;list-style:none}
@@ -98,7 +109,7 @@ header h1{font-size:clamp(28px,4.6vw,52px)}
 .fb svg{flex:none;width:.95em;height:.95em;padding:.16em;border-radius:50%;background:var(--blue);color:#fff;transition:transform .2s;transform:rotate(180deg);box-sizing:content-box}
 .fb[aria-expanded=false] svg{transform:none}[hidden]{display:none!important}.vl[hidden]{display:none}
 </style>
-<section class="w" id="been"><h2><button class="fb" aria-expanded="true" aria-controls="vl"><span id="h2v">Где и когда я был</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><ul class="vl" id="vl"></ul></section>
+<section class="w" id="been"><h2><button class="fb" aria-expanded="false" aria-controls="vl"><span id="h2v">Где и когда я был</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><ul class="vl" id="vl" hidden></ul></section>
 
 <style>
 #been,#long,#flights,#list{padding-block:0}#been{padding-top:14px}
@@ -127,9 +138,9 @@ summary small{display:block;font-size:14px;font-weight:600;color:var(--dim)}summ
 .fr.g .fl{zoom:.66;vertical-align:-3px;margin-right:14px}
 @media(max-width:640px){summary strong{font-size:18px}summary{grid-template-columns:4.4em 1fr auto}.fr{grid-template-columns:4.4em minmax(0,1fr) auto}.fr .al{grid-column:2/4;grid-row:2}}
 </style>
-<section class="w" id="long"><h2><button class="fb" aria-expanded="true" aria-controls="lw">Самые длинные перелёты<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><div id="lw"><ol id="lg"></ol><p class="sub" style="font-size:14px">Время в пути - примерный расчёт по расстоянию.</p></div></section>
+<section class="w" id="long"><h2><button class="fb" aria-expanded="false" aria-controls="lw">Самые длинные перелёты<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><div id="lw" hidden><ol id="lg"></ol><p class="sub" style="font-size:14px">Время в пути - примерный расчёт по расстоянию.</p></div></section>
 
-<section id="flights"><div class="w"><h2><button class="fb" aria-expanded="true" aria-controls="fw">Перелёты и поездки<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><div id="fw"><p class="sub">Километры - по прямой между аэропортами. Нажмите на рейс, и он подсветится на карте. Поездки без самолёта отмечены флагом.</p>
+<section id="flights"><div class="w"><h2><button class="fb" aria-expanded="false" aria-controls="fw">Перелёты и поездки<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><div id="fw" hidden><p class="sub">Километры - по прямой между аэропортами. Нажмите на рейс, и он подсветится на карте. Поездки без самолёта отмечены флагом.</p>
 <input id="q" type="search" placeholder="Город, страна или номер рейса" aria-label="Поиск по перелётам и поездкам"><div id="fl" style="margin-top:20px"></div></div></div></section>
 
 <style>
@@ -175,7 +186,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}form b,f
 #list h2:has([aria-expanded=false]){border-bottom:1px solid var(--line)}
 footer{padding-block:28px 56px;color:var(--dim);font-size:14px}
 </style>
-<section class="w" id="list"><h2><button class="fb" aria-expanded="true" aria-controls="sw">Страны по частям света<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><div id="sw"><p id="sum"><b id="tot">70</b><span id="tos"></span></p><p class="sub tap">Нажмите на страну, чтобы увидеть даты и рейсы.</p>
+<section class="w" id="list"><h2><button class="fb" aria-expanded="false" aria-controls="sw">Страны по частям света<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><div id="sw" hidden><p id="sum"><b id="tot">70</b><span id="tos"></span></p><p class="sub tap">Нажмите на страну, чтобы увидеть даты и рейсы.</p>
 <div class="tb"><button class="chip" data-f="all" aria-pressed="false">Все</button><button class="chip" data-f="yes" aria-pressed="true">Был</button><button class="chip" data-f="no" aria-pressed="false">Не был</button><input id="cq" type="search" placeholder="Найти страну" aria-label="Найти страну"></div>
 <p id="save" role="status"></p><div id="cl"></div></div></section>
 <footer></footer>
@@ -188,5 +199,5 @@ footer{padding-block:28px 56px;color:var(--dim);font-size:14px}
 
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="data.js?v=dd46f901"></script><script src="marks.js?v=e2cb1526"></script><script src="app.js?v=11a71274"></script>
+<script src="data.js?v=dd46f901"></script><script src="marks.js?v=e2cb1526"></script><script src="app.js?v=d43c9a01"></script>
 </body></html>
