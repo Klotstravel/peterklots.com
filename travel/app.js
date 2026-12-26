@@ -98,7 +98,7 @@ function drawMap(){
 function mark(){if(!mapReady)return;const id=sel!=null?[FLIGHTS[sel][1],FLIGHTS[sel][2]].sort().join('-'):'';
   g.select('.A').classed('dim',!!id).selectAll('path').attr('class',d=>'a'+(d.id==id?' on':''));g.select('.P').selectAll('circle').classed('on',d=>id.split('-').includes(d.c));}
 const go=(x0,y0,x1,y1,max=14,an=true,min=km)=>{const s=Math.max(min,Math.min(max,.84/Math.max((x1-x0)/W,(y1-y0)/H))),t=hold(d3.zoomIdentity.translate(W/2-s*(x0+x1)/2,H/2-s*(y0+y1)/2).scale(s));(an&&!matchMedia('(prefers-reduced-motion:reduce)').matches?svg.transition().duration(600):svg).call(zoom.transform,t)};
-function fit(an,cs){if(!mapReady)return;const p=(cs||[...new Set(FLIGHTS.flatMap(f=>[f[1],f[2]]))]).map(xy);if(!cs&&W<600)return go(B[0][0],B[0][1],B[1][0],B[1][1],km,an);if(!p.length)return go(0,0,W,H,1,an);go(d3.min(p,d=>d[0]),d3.min(p,d=>d[1])-8,d3.max(p,d=>d[0]),d3.max(p,d=>d[1]),cs?9:7,an,cs?km:1)}
+function fit(an,cs){if(!mapReady)return;if(!cs)return go(B[0][0],B[0][1],B[1][0],B[1][1],km,an);const p=cs.map(xy);go(d3.min(p,d=>d[0]),d3.min(p,d=>d[1])-8,d3.max(p,d=>d[0]),d3.max(p,d=>d[1]),9,an)}
 const tip=s=>$('tip').textContent=s||(sel!=null?`${name(FLIGHTS[sel][1])} → ${name(FLIGHTS[sel][2])}, ${nf(FLIGHTS[sel][3])} км`:'');
 const name=c=>AIRPORTS[c][0];
 $('zi').onclick=()=>mapReady&&svg.transition().duration(250).call(zoom.scaleBy,1.7);$('zo').onclick=()=>mapReady&&svg.transition().duration(250).call(zoom.scaleBy,1/1.7);
