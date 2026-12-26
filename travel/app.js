@@ -33,7 +33,7 @@ const shown=()=>FLIGHTS.filter(f=>year=='all'||f[0].startsWith(year));
 function allYears(){const s=new Set(FY);Object.values(edits).forEach(e=>(e.trips||[]).forEach(t=>s.add(t.date.slice(0,4))));return[...s].sort().reverse()}
 function top_(){
   const f=shown(),km=f.reduce((s,x)=>s+x[3],0),n=COUNTRIES.filter(c=>been(c[0])).length;
-  $('s1').textContent=f.length;$('l1').textContent=pl(f.length,'перелёт','перелёта','перелётов');$('s2').textContent=nf(km);$('s3').textContent=n;const nw=year=='all'?0:fresh(year);$('nw').hidden=year=='all';document.querySelector('.st').classList.toggle('y',year!='all');$('s5').textContent=nw?'+'+nw:'0';$('l5').textContent=pl(nw,'новая страна','новые страны','новых стран');$('s4').textContent=(km/40075).toFixed(1).replace('.',',');
+  $('s1').textContent=f.length;$('l1').textContent=pl(f.length,'перелёт','перелёта','перелётов');$('s2').textContent=nf(km);$('s3').textContent=n;const nw=year=='all'?0:fresh(year);$('nw').hidden=year=='all';document.querySelector('.st').classList.toggle('y',year!='all');$('s5').textContent=nw?'+'+nw:'0';$('l5').textContent=pl(nw,'новая','новые','новых');$('l6').textContent=pl(nw,' страна',' страны',' стран');$('l3').textContent=innerWidth<=760?pl(n,'страна','страны','стран'):'стран';$('s4').textContent=(km/40075).toFixed(1).replace('.',',');
   const box=$('years').firstElementChild,x=box.scrollLeft;
   box.innerHTML=['all',...allYears()].map(y=>`<button class="chip" id="y${esc(y)}" data-y="${esc(y)}" aria-pressed="${y==year}">${y=='all'?'Все годы':esc(y)}</button>`).join('');box.scrollLeft=x;yArr();
 }
