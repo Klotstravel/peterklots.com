@@ -37,7 +37,7 @@ section{padding-block:clamp(36px,5vw,64px)}
 .ci .x>span:last-child{overflow-wrap:anywhere}.ci .x{padding:7px 3px 7px 12px!important;gap:8px!important;font-size:13px;letter-spacing:-.015em}}
 @font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(fonts/manrope.woff2) format("woff2")}
 @font-face{font-family:Unbounded;font-weight:200 900;font-display:swap;src:url(fonts/unbounded.woff2) format("woff2")}
-header{padding-top:clamp(10px,1.6vw,20px)!important}header .home{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;color:#fff;font-weight:700;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}header .home:hover{text-decoration-thickness:2px}
+body>header{padding-top:clamp(10px,1.6vw,20px)!important}header .home{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;color:#fff;font-weight:700;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}header .home:hover{text-decoration-thickness:2px}
 @media(max-width:380px){.vl button{grid-template-columns:26px minmax(0,1fr)!important;column-gap:8px!important;font-size:14px!important}.vl .fl{zoom:.8}.ci .x{font-size:12px!important;gap:6px!important;padding-left:10px!important}}
 @media(max-width:350px){.ci .x{font-size:10.6px!important;gap:5px!important}.ci small{font-size:11px!important}}
 @media(pointer:coarse) and (max-height:500px){.tap{display:none}.ci .x,.vl button,.fr.g{cursor:default}}
@@ -46,13 +46,16 @@ header{padding-top:clamp(10px,1.6vw,20px)!important}header .home{display:inline-
 <style>
 header{background:var(--blue);color:#fff;padding-block:clamp(24px,3.5vw,44px) clamp(20px,2.6vw,32px)}
 header h1{font-size:clamp(28px,4.6vw,52px)}
-.st{display:grid;grid-template-columns:1.05fr 1.7fr 1.35fr auto;gap:16px;margin:clamp(18px,2.6vw,32px) 0 0}
-.st.y{grid-template-columns:1fr 1.5fr 1.25fr 1fr auto}
-.st div{display:flex;flex-direction:column}.st div:last-child{text-align:right;align-items:flex-end}
-.st dd{order:-1;margin:0;font:800 clamp(24px,3.5vw,44px)/1.1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.st dt{font-size:15px;opacity:.9}
+.st{display:flex;justify-content:space-between;margin:clamp(18px,2.6vw,32px) 0 0} /* равные промежутки между числами, подписи ширину не меняют */
+.st div{display:flex;flex-direction:column;align-items:center;text-align:center}
+.st div:first-child{align-items:flex-start;text-align:left}.st .e{align-items:flex-end;text-align:right}
+.st dd{order:-1;margin:0;font:800 clamp(24px,3.5vw,44px)/1.1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--n)}
+.st dd::after{content:attr(data-w);display:block;height:0;overflow:hidden;visibility:hidden}
+.st dt{width:0;display:flex;justify-content:center;white-space:nowrap;font-size:15px;opacity:.95}
+.st div:first-child dt{justify-content:flex-start}.st .e dt{justify-content:flex-end}
+.st dt>*{flex:none}
 .st div[hidden]{display:none}
-@media(max-width:760px){.lg{display:none}.st{gap:0;margin-top:14px;grid-template-columns:86fr 106fr 64fr auto}.st.y{grid-template-columns:69fr 88fr 52fr 50fr auto}.st dd{font-size:4.3vw}.st dt{font-size:3.15vw;line-height:1.3;margin-top:3px;white-space:nowrap}}
+@media(max-width:760px){.lg{display:none}.st{margin-top:14px}.st dd{font-size:4.6vw}.st dt{font-size:3.15vw;line-height:1.3;margin-top:3px}}
 #years{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 #years .w{min-height:56px;display:flex;gap:3px;overflow-x:auto;padding-block:8px;scrollbar-width:none;user-select:none}
 #years .w::-webkit-scrollbar{display:none}
@@ -66,7 +69,7 @@ header h1{font-size:clamp(28px,4.6vw,52px)}
 #yn{justify-content:flex-end;padding-right:8px!important}#yp{transform:scaleX(-1);justify-content:flex-end;padding-right:8px!important}
 </style>
 <header><div class="w"><a class="home" href="../">Петр Клоц</a><h1>Мои путешествия</h1>
-<dl class="st"><div><dt id="l1">перелётов</dt><dd id="s1">287</dd></div><div><dt>км по&nbsp;воздуху</dt><dd id="s2">591 394</dd></div><div><dt><span id="l3">стран</span><span class="lg"> и регионов</span></dt><dd><span id="s3">70</span></dd></div><div id="nw" hidden><dt><span id="l5">новых</span><span class="lg" id="l6"> стран</span></dt><dd id="s5"></dd></div><div><dt><span class="lg">раз </span>вокруг Земли</dt><dd id="s4">14,8</dd></div></dl></div></header>
+<dl class="st"><div style="--n:#8fe9ff"><dt id="l1">перелётов</dt><dd id="s1">287</dd></div><div style="--n:#ffe066"><dt>км по воздуху</dt><dd id="s2">591 394</dd></div><div style="--n:#86f5b4"><dt><span id="l3">стран</span><span class="lg">&nbsp;и&nbsp;регионов</span></dt><dd><span id="s3">70</span></dd></div><div class="e" id="ea" style="--n:#ffc4e1"><dt><span class="lg">раз&nbsp;</span>вокруг Земли</dt><dd id="s4">14,8</dd></div><div class="e" id="nw" style="--n:#ffbe6b" hidden><dt><span id="l5">новых</span><span class="lg" id="l6">&nbsp;стран</span></dt><dd id="s5"></dd></div></dl></div></header>
 <nav id="years" aria-label="Год"><div class="w"></div><button id="yp" aria-label="Годы левее" hidden></button><button id="yn" aria-label="Годы правее" hidden></button></nav>
 
 <style>
@@ -211,5 +214,5 @@ footer{padding-block:28px 56px;color:var(--dim);font-size:14px}
 
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="data.js?v=dd46f901"></script><script src="marks.js?v=e2cb1526"></script><script src="app.js?v=2037a200"></script>
+<script src="data.js?v=dd46f901"></script><script src="marks.js?v=e2cb1526"></script><script src="app.js?v=c0fb4bba"></script>
 </body></html>
