@@ -89,13 +89,14 @@ header h1{font-size:clamp(28px,4.6vw,52px)}
 .mt{position:absolute;right:max(16px,3vw);bottom:16px;display:flex;gap:6px}
 .mt button{min-width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:800}
 #tip,#ar{position:absolute;left:max(16px,3vw);max-width:calc(100% - 24px);white-space:nowrap}
-#tip{top:10px;height:26px;padding:0 10px;border:0;border-radius:6px;background:var(--sel);color:#fff;font-size:14px;font-weight:500;line-height:26px;overflow:hidden;text-overflow:ellipsis}
+#tip{bottom:52px;height:26px;padding:0 10px;border:0;border-radius:6px;background:var(--sel);color:#fff;font-size:14px;font-weight:500;line-height:26px;overflow:hidden;text-overflow:ellipsis}
 #tip:empty{display:none}
-#ar{top:42px;display:grid;align-items:center;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);font-size:13px;font-weight:600;text-align:left}
+#ar{bottom:16px;display:grid;align-items:center;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);font-size:13px;font-weight:600;text-align:left}
 #ar::before{content:"";position:absolute;inset:-6px}#ar span{grid-area:1/1}
 #ar[aria-pressed=false] .s1,#ar[aria-pressed=true] .s0{visibility:hidden}
 .noair .A,.noair .P,.noair .T{display:none}
-@media(max-width:640px){#tip,#ar{left:12px}#tip{top:6px;height:22px;line-height:22px;padding:0 8px;font-size:12px}#ar{top:33px;height:26px;padding:0 8px;font-size:12px}}
+@media(max-width:640px){#tip,#ar{left:12px}#tip{bottom:42px;height:22px;line-height:22px;padding:0 8px;font-size:12px}#ar{bottom:12px;height:26px;padding:0 8px;font-size:12px}}
+@media(max-width:350px){#map #tip{font-size:10px}}
 #wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
 @media(max-width:640px){.mt,#yp,#yn{display:none!important}#svg{height:72vw!important;min-height:230px}}
 #fs{display:none;position:absolute;right:12px;bottom:12px;height:44px;min-width:44px;padding:0 11px;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:800;font-size:16px}
@@ -107,7 +108,7 @@ html.full{overflow:hidden;overscroll-behavior:none}
 .full #svg{height:100%!important;aspect-ratio:auto;max-height:none;min-height:0;touch-action:none}
 .full .mt,.full #fs .a{display:none!important}
 .full #fs{display:flex;background:var(--blue);color:#fff;border-color:#0000;padding:0 18px;right:12px;bottom:20px;height:48px}.full #fs span,.full #fs .b{display:block}
-.full #tip,.full #ar{left:12px}.full #tip{top:10px;height:28px;line-height:28px;padding:0 10px;font-size:14px}.full #ar{top:46px;height:48px;padding:0 16px;border-radius:12px;font-size:16px;font-weight:800}
+.full #tip,.full #ar{left:12px}.full #tip{bottom:76px;height:28px;line-height:28px;padding:0 10px;font-size:14px}.full #ar{bottom:20px;height:48px;padding:0 16px;border-radius:12px;font-size:16px;font-weight:800}
 </style>
 <section id="map"><svg id="svg" role="img" aria-label="Карта мира с перелётами"></svg><div id="wait">Загружаю карту</div><button id="tip" aria-live="polite"></button><button id="ar" aria-pressed="false"><span class="s0">Скрыть перелёты</span><span class="s1">Показать перелёты</span></button>
 <div class="mt"><button id="zo" aria-label="Отдалить">−</button><button id="zi" aria-label="Приблизить">+</button></div><button id="fs" aria-expanded="false" aria-label="Карта на весь экран"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>Свернуть</span></button></section>
@@ -220,5 +221,5 @@ footer{padding-block:28px 56px;color:var(--dim);font-size:14px}
 
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="data.js?v=dd46f901"></script><script src="marks.js?v=e2cb1526"></script><script src="app.js?v=209adc2b"></script>
+<script src="data.js?v=dd46f901"></script><script src="marks.js?v=e2cb1526"></script><script src="app.js?v=bbe3170d"></script>
 </body></html>

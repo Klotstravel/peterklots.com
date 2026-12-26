@@ -62,7 +62,8 @@ const xy=c=>proj([AIRPORTS[c][2],AIRPORTS[c][3]]);
 function routes(){const m=new Map;shown().forEach(f=>{const r=[f[1],f[2]].sort(),id=r.join('-'),o=m.get(id)||{id,a:r[0],b:r[1],n:0};o.n++;m.set(id,o)});return[...m.values()]}
 function arc(a,b){let p=xy(a),q=xy(b);if(p[0]>q[0])[p,q]=[q,p];const dx=q[0]-p[0],dy=q[1]-p[1],s=.2;return`M${p}Q${(p[0]+q[0])/2+dy*s},${(p[1]+q[1])/2-dx*s} ${q}`}
 // карта не уезжает за край, а когда помещается целиком, стоит по центру
-function hold(t){const ax=(p,i,V)=>{const a=B[0][i]*t.k,b=B[1][i]*t.k,o=b-a-V;if(o<=0)return V/2-(a+b)/2;const s=Math.min(60,o/2);return Math.max(V-b-s,Math.min(s-a,p))};
+function hold(t){const ax=(p,i,V)=>{const a=B[0][i]*t.k,b=B[1][i]*t.k,o=b-a-V;if(o<=0)return Math.max(V/2-(i&&W<600&&!full?17:0),(b-a)/2+4)-(a+b)/2; // на телефоне чуть выше: снизу подпись и кнопка
+    const s=Math.min(60,o/2);return Math.max(V-b-s,Math.min(s-a,p))};
   return d3.zoomIdentity.translate(ax(t.x,0,W),ax(t.y,1,H)).scale(t.k)}
 function initMap(){
   const el=$('svg');W=el.clientWidth;H=el.clientHeight;svg=d3.select(el).attr('viewBox',`0 0 ${W} ${H}`);svg.selectAll('*').remove();
