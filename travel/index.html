@@ -31,7 +31,7 @@ section{padding-block:clamp(36px,5vw,64px)}
 .sub{color:var(--dim);margin:.6em 0 0;max-width:68ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .x:disabled{cursor:default;color:var(--dim)}#di{margin-top:18px!important}
-@media(max-width:640px){html{touch-action:pan-x pan-y;scrollbar-width:none;-webkit-text-size-adjust:100%}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}.mt,#yp,#yn{display:none!important}#years .w{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}footer{padding-block:20px!important}.tap{display:none}.ci .x,.vl button,.fr.g{cursor:default}.vl button:hover b,.fr.g:hover{color:inherit!important}.ci.v:hover{background:var(--sel)!important}header h1{font-size:min(27px,7.2vw)!important}#svg{height:62vw!important;min-height:230px}.a{stroke-opacity:.6}
+@media(max-width:640px){html{touch-action:pan-x pan-y;scrollbar-width:none;-webkit-text-size-adjust:100%}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}.mt,#yp,#yn{display:none!important}#years .w{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}footer{padding-block:20px!important}.tap{display:none}.ci .x,.vl button,.fr.g{cursor:default}.vl button:hover b,.fr.g:hover{color:inherit!important}.ci.v:hover{background:var(--sel)!important}header h1{font-size:min(27px,7.2vw)!important}#svg{height:72vw!important;min-height:230px}.a{stroke-opacity:.6}
 .cg{grid-template-columns:1fr 1fr!important;gap:8px!important;padding:8px!important}.ci{min-height:56px!important}.ci .x{padding:7px 7px 7px 13px!important;gap:10px!important;font-size:14px}.ci small{font-size:12px!important}.co .fl{zoom:.75}
 #vl{grid-template-columns:1fr 1fr!important;gap:0 14px!important}.vl button{font-size:15px}.vl small{font-size:12.5px!important;white-space:normal!important}.vl small span{white-space:nowrap}.vl li,.vl button{height:100%}.vl button{align-content:start!important}
 .ci .x>span:last-child{overflow-wrap:anywhere}.ci .x{padding:7px 3px 7px 12px!important;gap:8px!important;font-size:13px;letter-spacing:-.015em}}
@@ -88,22 +88,28 @@ header h1{font-size:clamp(28px,4.6vw,52px)}
 #svg text{font:700 12px Manrope,sans-serif;fill:var(--ink);stroke:var(--bg);stroke-width:3px;paint-order:stroke;pointer-events:none}
 .mt{position:absolute;right:max(16px,3vw);bottom:16px;display:flex;gap:6px}
 .mt button{min-width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:800}
-#tip{position:absolute;left:max(16px,3vw);bottom:16px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 14px;font-weight:700;max-width:min(60%,420px)}
+#tip,#ar{position:absolute;left:max(16px,3vw);max-width:calc(100% - 24px);white-space:nowrap}
+#tip{top:10px;height:26px;padding:0 10px;border:0;border-radius:6px;background:var(--sel);color:#fff;font-size:14px;font-weight:500;line-height:26px;overflow:hidden;text-overflow:ellipsis}
 #tip:empty{display:none}
+#ar{top:42px;display:grid;align-items:center;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);font-size:13px;font-weight:600;text-align:left}
+#ar::before{content:"";position:absolute;inset:-6px}#ar span{grid-area:1/1}
+#ar[aria-pressed=false] .s1,#ar[aria-pressed=true] .s0{visibility:hidden}
+.noair .A,.noair .P,.noair .T{display:none}
+@media(max-width:640px){#tip,#ar{left:12px}#tip{top:6px;height:22px;line-height:22px;padding:0 8px;font-size:12px}#ar{top:33px;height:26px;padding:0 8px;font-size:12px}}
 #wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
-@media(max-width:640px){.mt,#yp,#yn{display:none!important}#svg{height:62vw!important;min-height:230px}}
+@media(max-width:640px){.mt,#yp,#yn{display:none!important}#svg{height:72vw!important;min-height:230px}}
 #fs{display:none;position:absolute;right:12px;bottom:12px;height:44px;min-width:44px;padding:0 11px;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:800;font-size:16px}
 #fs svg{width:21px;height:21px;flex:none}#fs span,#fs .b{display:none}
-@media(max-width:640px),(pointer:coarse) and (max-height:500px){.mt{display:none}#fs{display:flex;right:max(12px,3vw)}#tip{left:max(12px,3vw);bottom:12px;max-width:calc(100% - 80px)}}
+@media(max-width:640px),(pointer:coarse) and (max-height:500px){.mt{display:none}#fs{display:flex;right:max(12px,3vw)}}
 html.full{overflow:hidden;overscroll-behavior:none}
 .full #years{position:fixed;inset:0 0 auto;z-index:51}
 .full #map{position:fixed;inset:57px 0 0;z-index:50;background:var(--bg);max-width:none;margin:0;padding:0}
 .full #svg{height:100%!important;aspect-ratio:auto;max-height:none;min-height:0;touch-action:none}
 .full .mt,.full #fs .a{display:none!important}
 .full #fs{display:flex;background:var(--blue);color:#fff;border-color:#0000;padding:0 18px;right:12px;bottom:20px;height:48px}.full #fs span,.full #fs .b{display:block}
-.full #tip{left:12px;bottom:20px;max-width:calc(100% - 180px)}
+.full #tip,.full #ar{left:12px}.full #tip{top:10px;height:28px;line-height:28px;padding:0 10px;font-size:14px}.full #ar{top:46px;height:48px;padding:0 16px;border-radius:12px;font-size:16px;font-weight:800}
 </style>
-<section id="map"><svg id="svg" role="img" aria-label="Карта мира с перелётами"></svg><div id="wait">Загружаю карту</div><div id="tip" role="status"></div>
+<section id="map"><svg id="svg" role="img" aria-label="Карта мира с перелётами"></svg><div id="wait">Загружаю карту</div><button id="tip" aria-live="polite"></button><button id="ar" aria-pressed="false"><span class="s0">Скрыть перелёты</span><span class="s1">Показать перелёты</span></button>
 <div class="mt"><button id="zo" aria-label="Отдалить">−</button><button id="zi" aria-label="Приблизить">+</button></div><button id="fs" aria-expanded="false" aria-label="Карта на весь экран"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>Свернуть</span></button></section>
 
 <style>
@@ -214,5 +220,5 @@ footer{padding-block:28px 56px;color:var(--dim);font-size:14px}
 
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="data.js?v=dd46f901"></script><script src="marks.js?v=e2cb1526"></script><script src="app.js?v=c0fb4bba"></script>
+<script src="data.js?v=dd46f901"></script><script src="marks.js?v=e2cb1526"></script><script src="app.js?v=3a612fa8"></script>
 </body></html>

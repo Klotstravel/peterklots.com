@@ -54,7 +54,7 @@ yb.onclick=e=>{if(ym){ym=false;return}const b=e.target.closest('[data-y]');if(b)
 function setYear(y){const was=sel!=null;year=y;sel=null;render();if(was)goHome()}
 
 /* ---------- карта ---------- */
-let W,H,proj,path,world,zoom,svg,g,k=1,k0=1,T0=null,km=1,B=null,full=false; // k0 и T0 - начальный вид карты, km - весь мир на экране, B - края суши
+let W,H,proj,path,world,zoom,svg,g,k=1,k0=1,T0=null,km=1,B=null,full=false,pick=null,air=true; // k0 и T0 - начальный вид карты, km - весь мир на экране, B - края суши
 const setHome=()=>{fit(false);T0=d3.zoomTransform($('svg'));k0=T0.k;$('svg').classList.remove('z')};
 const goHome=()=>{if(mapReady&&T0)(matchMedia('(prefers-reduced-motion:reduce)').matches?svg:svg.transition().duration(500)).call(zoom.transform,T0)};
 const miller=()=>d3.geoProjection((x,y)=>[x,1.25*Math.log(Math.tan(Math.PI/4+.4*y))]);
@@ -76,7 +76,7 @@ function initMap(){
   svg.call(zoom).on('dblclick.zoom',null);
 }
 function scale(t){
-  g.selectAll('.P circle').attr('r',d=>d.r/k);g.selectAll('.D circle').attr('r',5/k);
+  g.selectAll('.P circle').attr('r',d=>d.r/k);g.selectAll('.D circle').attr('r',(W<600?2.6:5)/k);
   const used=[];const T=svg.select('.T').selectAll('text').data(k<2.2?[]:pts.filter(p=>{const x=p.x*t.k+t.x,y=p.y*t.k+t.y;if(x<0||x>W-30||y<14||y>H-8)return false;
     const w=p.name.length*7+12;if(used.some(u=>Math.abs(u[1]-y)<15&&x<u[0]+u[2]&&u[0]<x+w))return false;used.push([x,y,w]);return true}),d=>d.c);
   T.join('text').text(d=>d.name).attr('x',d=>d.x*t.k+t.x+8).attr('y',d=>d.y*t.k+t.y+4);
@@ -84,22 +84,31 @@ function scale(t){
 let pts=[];
 function drawMap(){
   if(!mapReady)return;
-  const code=f=>f.id!=null?NUM[f.id]:f.properties.name=='Kosovo'?'xk':null,cls=c=>'c'+(c&&been(c)?' v':'');
+  const cls=c=>'c'+(c&&been(c)?' v':'');
   g.select('.L').selectAll('path').attr('class',f=>cls(code(f))).style('--k',f=>{const c=code(f);return c?`var(--${BY[c][2]})`:null})
-    .on('click',(e,f)=>{const c=code(f);if(c)open_(c)}).on('pointerenter',(e,f)=>{const c=code(f);g.select('.O').attr('d',path(f));if(sel==null)tip(c?BY[c][1]+(been(c)?': '+years(c):''):'')}).on('pointerleave',()=>{g.select('.O').attr('d',null);tip('')});
+    .on('click',(e,f)=>choose(code(f))).on('pointerenter',(e,f)=>{if(e.pointerType!='mouse')return;hov=code(f);outline(f);tip()}).on('pointerleave',()=>{hov=null;outline();tip()});
   const small=[];world.forEach(f=>{const c=code(f);if(c&&been(c)&&path.area(f)<9)small.push([c,path.centroid(f)])});Object.keys(DOT).forEach(c=>been(c)&&small.push([c,proj(DOT[c])]));
-  g.select('.D').selectAll('circle').data(small,d=>d[0]).join('circle').attr('class','c v').style('--k',d=>`var(--${BY[d[0]][2]})`).attr('cx',d=>d[1][0]).attr('cy',d=>d[1][1]).on('click',(e,d)=>open_(d[0])).on('pointerenter',(e,d)=>sel==null&&tip(BY[d[0]][1]+': '+years(d[0]))).on('pointerleave',()=>tip(''));
+  g.select('.D').selectAll('circle').data(small,d=>d[0]).join('circle').attr('class','c v').style('--k',d=>`var(--${BY[d[0]][2]})`).attr('cx',d=>d[1][0]).attr('cy',d=>d[1][1]).on('click',(e,d)=>choose(d[0])).on('pointerenter',(e,d)=>{if(e.pointerType!='mouse')return;hov=d[0];tip()}).on('pointerleave',()=>{hov=null;tip()});
   g.select('.A').selectAll('path').data(routes(),d=>d.id).join('path').attr('d',d=>arc(d.a,d.b)).attr('stroke-width',d=>1+Math.min(2.4,Math.log2(d.n)*.5));
   const cnt={};shown().forEach(f=>[f[1],f[2]].forEach(c=>cnt[c]=(cnt[c]||0)+1));
   pts=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(c=>{const p=xy(c);return{c,x:p[0],y:p[1],r:(2.6+Math.min(3.4,Math.sqrt(cnt[c])*.45))*(W<600?.62:1),name:AIRPORTS[c][0].split(',')[0]}});
   g.select('.P').selectAll('circle').data(pts,d=>d.c).join('circle').attr('class','p').attr('cx',d=>d.x).attr('cy',d=>d.y);
-  mark();scale(d3.zoomTransform($('svg')));
+  outline();mark();scale(d3.zoomTransform($('svg')));
 }
 function mark(){if(!mapReady)return;const id=sel!=null?[FLIGHTS[sel][1],FLIGHTS[sel][2]].sort().join('-'):'';
   g.select('.A').classed('dim',!!id).selectAll('path').attr('class',d=>'a'+(d.id==id?' on':''));g.select('.P').selectAll('circle').classed('on',d=>id.split('-').includes(d.c));}
 const go=(x0,y0,x1,y1,max=14,an=true,min=km)=>{const s=Math.max(min,Math.min(max,.84/Math.max((x1-x0)/W,(y1-y0)/H))),t=hold(d3.zoomIdentity.translate(W/2-s*(x0+x1)/2,H/2-s*(y0+y1)/2).scale(s));(an&&!matchMedia('(prefers-reduced-motion:reduce)').matches?svg.transition().duration(600):svg).call(zoom.transform,t)};
 function fit(an,cs){if(!mapReady)return;if(!cs)return go(B[0][0],B[0][1],B[1][0],B[1][1],km,an);const p=cs.map(xy);go(d3.min(p,d=>d[0]),d3.min(p,d=>d[1])-8,d3.max(p,d=>d[0]),d3.max(p,d=>d[1]),9,an)}
-const tip=s=>$('tip').textContent=s||(sel!=null?`${name(FLIGHTS[sel][1])} → ${name(FLIGHTS[sel][2])}, ${nf(FLIGHTS[sel][3])} км`:'');
+/* подпись на карте: выбранная страна остаётся, пока не нажать на неё ещё раз или на другую */
+let hov=null;
+const code=f=>f.id!=null?NUM[f.id]:f.properties.name=='Kosovo'?'xk':null;
+const about=c=>BY[c][1]+(status(c)=='yes'&&years(c)?': '+years(c):'');
+const tip=()=>{const c=pick||(sel==null?hov:null);$('tip').textContent=c?about(c):sel!=null?`${name(FLIGHTS[sel][1])} → ${name(FLIGHTS[sel][2])}, ${nf(FLIGHTS[sel][3])} км`:''};
+const outline=f=>{f=pick?world.find(x=>code(x)==pick):f;g.select('.O').attr('d',f?path(f):null)};
+const choose=c=>{if(!c)return;pick=pick==c?null:c;hov=null;outline();tip()};
+$('tip').onclick=()=>pick&&open_(pick);
+const flightsOn=on=>{air=on;$('map').classList.toggle('noair',!on);$('ar').setAttribute('aria-pressed',!on)};
+$('ar').onclick=()=>flightsOn(!air);
 const name=c=>AIRPORTS[c][0];
 $('zi').onclick=()=>mapReady&&svg.transition().duration(250).call(zoom.scaleBy,1.7);$('zo').onclick=()=>mapReady&&svg.transition().duration(250).call(zoom.scaleBy,1/1.7);
 /* карта на весь экран: годы сверху, карта под ними */
@@ -147,7 +156,7 @@ function drawLong(){
   $('lg').innerHTML=l.map((o,n)=>{const f=o.f,ds=year=='all'?[...new Set(o.d.map(d=>d.slice(0,4)))].join(', '):o.d.map(d=>fmt(d,'',1)).join(', ');
     return`<li><button data-l="${o.i}"${sel===o.i?' class="on"':''}><span class="n">${n+1}</span><b>${c(f[1])} - ${c(f[2])}<small>${ds}${o.d.length>1?', '+o.d.length+' '+pl(o.d.length,'рейс','рейса','рейсов'):''}</small></b><i style="width:${f[3]/mx*100}%"></i><span class="k">${nf(f[3])} км</span><span class="t">${hrs(f[3])}</span></button></li>`}).join('');
 }
-$('lg').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const i=+b.dataset.l;sel=sel===i?null:i;$('lg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.l===sel));$('fl').querySelectorAll('.fr').forEach(x=>x.classList.toggle('on',+x.dataset.i===sel));mark();tip('');if(sel!=null){fit(true,[FLIGHTS[i][1],FLIGHTS[i][2]]);$('map').scrollIntoView({behavior:'smooth',block:'nearest'})}else goHome()};
+$('lg').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const i=+b.dataset.l;sel=sel===i?null:i;$('lg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.l===sel));$('fl').querySelectorAll('.fr').forEach(x=>x.classList.toggle('on',+x.dataset.i===sel));if(sel!=null){pick=null;flightsOn(true)}if(mapReady)outline();mark();tip();if(sel!=null){fit(true,[FLIGHTS[i][1],FLIGHTS[i][2]]);$('map').scrollIntoView({behavior:'smooth',block:'nearest'})}else goHome()};
 
 /* ---------- перелёты ---------- */
 const openY=new Set;
@@ -174,7 +183,7 @@ function drawFlights(){
 }
 $('q').oninput=drawFlights;
 $('fl').addEventListener('toggle',e=>{const y=e.target.dataset?.d;if(y&&year=='all'&&!$('q').value)e.target.open?openY.add(y):openY.delete(y)},true);
-$('fl').onclick=e=>{const g=e.target.closest('[data-c]');if(g)return open_(g.dataset.c);const b=e.target.closest('[data-i]');if(!b)return;sel=sel==b.dataset.i?null:+b.dataset.i;$('fl').querySelectorAll('.fr').forEach(x=>x.classList.toggle('on',+x.dataset.i===sel));mark();tip('');if(sel!=null){fit(true,[FLIGHTS[sel][1],FLIGHTS[sel][2]]);$('map').scrollIntoView({behavior:'smooth',block:'nearest'})}else goHome()};
+$('fl').onclick=e=>{const g=e.target.closest('[data-c]');if(g)return open_(g.dataset.c);const b=e.target.closest('[data-i]');if(!b)return;sel=sel==b.dataset.i?null:+b.dataset.i;$('fl').querySelectorAll('.fr').forEach(x=>x.classList.toggle('on',+x.dataset.i===sel));if(sel!=null){pick=null;flightsOn(true)}if(mapReady)outline();mark();tip();if(sel!=null){fit(true,[FLIGHTS[sel][1],FLIGHTS[sel][2]]);$('map').scrollIntoView({behavior:'smooth',block:'nearest'})}else goHome()};
 
 /* ---------- страны ---------- */
 function drawList(){
@@ -240,7 +249,7 @@ let dbTried=false;
   db.collection('countries').onSnapshot(s=>{const n={};s.docs.forEach(d=>{if(BY[d.id]){const v=d.data();n[d.id]={status:v.status,trips:(v.trips||[]).filter(t=>/^\d{4}(-\d\d){0,2}$/.test(t.date)),...(v.vis&&typeof v.vis=='object'?{vis:v.vis}:{})}}});edits=n;render();if($('dlg').open)drawDlg()},()=>say('Не удалось загрузить отметки.'));
 })();
 
-function render(){top_();drawBeen();drawLong();drawFlights();drawList();drawMap();tip('')}
+function render(){top_();drawBeen();drawLong();drawFlights();drawList();drawMap();tip()}
 const h=window.claude?.hot;h?.snapshot?.(()=>({year,filt,q:$('q').value,cq:$('cq').value,cur:$('dlg').open?cur:null,f:['fy','fm','fh','fn'].map(i=>$(i).value)}));
 const boot=d=>{if(d?.year){year=d.year;filt=d.filt||'all';$('q').value=d.q||'';$('cq').value=d.cq||'';document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==filt));if(d.cur){open_(d.cur);d.f?.forEach((v,i)=>$(['fy','fm','fh','fn'][i]).value=v)}}render()};
 h?.ready?h.ready(boot):boot(h?.data);
