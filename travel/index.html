@@ -14,7 +14,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--ink:light-dark(#161a34,#eef0fb);--dim:light-dark(#5c6078,#a4a9c4);--line:light-dark(#e3e3e8,#2a2f47);--soft:light-dark(#f4f4f3,#191d2e);--blue:light-dark(#3047e6,#2c3fc4);--land:light-dark(#dededb,#333950);--link:light-dark(#3047e6,#9aa8ff);--pan:light-dark(#e4e5e9,#191d2e);--tile:light-dark(#fff,#262b42);--tileh:light-dark(#f3f7ff,#303652);--sel:#1c6fd6;--selh:#1767c8;--hot:light-dark(#e6362b,#ff6a5e);
 --eu:light-dark(#4d7cff,#4a74ee);--as:light-dark(#ff9f1c,#e08a12);--af:light-dark(#f0506e,#d9465f);--na:light-dark(#12a89d,#119a90);--sa:light-dark(#8a5bff,#7f55e8);--oc:light-dark(#2fb4e8,#2a9fce);--an:light-dark(#8b90a8,#8b90a8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:76px;scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
 .w{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
@@ -40,6 +40,7 @@ section{padding-block:clamp(36px,5vw,64px)}
 header{padding-top:clamp(10px,1.6vw,20px)!important}header .home{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;color:#fff;font-weight:700;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}header .home:hover{text-decoration-thickness:2px}
 @media(max-width:380px){.vl button{grid-template-columns:26px minmax(0,1fr)!important;column-gap:8px!important;font-size:14px!important}.vl .fl{zoom:.8}.ci .x{font-size:12px!important;gap:6px!important;padding-left:10px!important}}
 @media(max-width:350px){.ci .x{font-size:10.6px!important;gap:5px!important}.ci small{font-size:11px!important}}
+@media(pointer:coarse) and (max-height:500px){.tap{display:none}.ci .x,.vl button,.fr.g{cursor:default}}
 </style></head><body>
 
 <style>
@@ -90,14 +91,14 @@ header h1{font-size:clamp(28px,4.6vw,52px)}
 @media(max-width:640px){.mt,#yp,#yn{display:none!important}#svg{height:62vw!important;min-height:230px}}
 #fs{display:none;position:absolute;right:12px;bottom:12px;height:44px;min-width:44px;padding:0 11px;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:800;font-size:16px}
 #fs svg{width:21px;height:21px;flex:none}#fs span,#fs .b{display:none}
-@media(max-width:640px),(pointer:coarse) and (max-height:500px){#fs{display:flex}#tip{left:12px;bottom:12px;max-width:calc(100% - 80px)}}
+@media(max-width:640px),(pointer:coarse) and (max-height:500px){.mt{display:none}#fs{display:flex;right:max(12px,3vw)}#tip{left:max(12px,3vw);bottom:12px;max-width:calc(100% - 80px)}}
 html.full{overflow:hidden;overscroll-behavior:none}
 .full #years{position:fixed;inset:0 0 auto;z-index:51}
 .full #map{position:fixed;inset:57px 0 0;z-index:50;background:var(--bg);max-width:none;margin:0;padding:0}
 .full #svg{height:100%!important;aspect-ratio:auto;max-height:none;min-height:0;touch-action:none}
 .full .mt,.full #fs .a{display:none!important}
-.full #fs{display:flex;background:var(--blue);color:#fff;border-color:#0000;padding:0 18px;bottom:20px;height:48px}.full #fs span,.full #fs .b{display:block}
-.full #tip{bottom:20px;max-width:calc(100% - 180px)}
+.full #fs{display:flex;background:var(--blue);color:#fff;border-color:#0000;padding:0 18px;right:12px;bottom:20px;height:48px}.full #fs span,.full #fs .b{display:block}
+.full #tip{left:12px;bottom:20px;max-width:calc(100% - 180px)}
 </style>
 <section id="map"><svg id="svg" role="img" aria-label="Карта мира с перелётами"></svg><div id="wait">Загружаю карту</div><div id="tip" role="status"></div>
 <div class="mt"><button id="zo" aria-label="Отдалить">−</button><button id="zi" aria-label="Приблизить">+</button></div><button id="fs" aria-expanded="false" aria-label="Карта на весь экран"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>Свернуть</span></button></section>
@@ -112,7 +113,7 @@ html.full{overflow:hidden;overscroll-behavior:none}
 .fb[aria-expanded=false] svg{transform:none}[hidden]{display:none!important}.vl[hidden]{display:none}
 </style>
 <section class="w" id="list"><h2><button class="fb" aria-expanded="false" aria-controls="sw">Страны по частям света<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><div id="sw" hidden><p id="sum"><b id="tot">70</b><span id="tos"></span></p><p class="sub tap">Нажмите на страну, чтобы увидеть даты и рейсы.</p>
-<div class="tb"><button class="chip" data-f="all" aria-pressed="false">Все</button><button class="chip" data-f="yes" aria-pressed="true">Был</button><button class="chip" data-f="no" aria-pressed="false">Не был</button><input id="cq" type="search" placeholder="Найти страну" aria-label="Найти страну"></div>
+<div class="tb"><div class="seg" role="group" aria-label="Какие страны показать"><button data-f="all" aria-pressed="false">Все</button><button data-f="yes" aria-pressed="true">Был</button><button data-f="no" aria-pressed="false">Не был</button></div><input id="cq" type="search" placeholder="Найти страну" aria-label="Найти страну"></div>
 <p id="save" role="status"></p><div id="cl"></div></div></section>
 
 <section id="flights"><div class="w"><h2><button class="fb" aria-expanded="false" aria-controls="fw">Перелёты и поездки<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><div id="fw" hidden><p class="sub">Километры - по прямой между аэропортами. Нажмите на рейс, и он подсветится на карте. Поездки без самолёта отмечены флагом.</p>
@@ -153,13 +154,17 @@ summary small{display:block;font-size:14px;font-weight:600;color:var(--dim)}summ
 
 
 <style>
-.tb{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.tb input{flex:1 1 220px}
-.co{margin-top:22px}
+.tb{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tb input{flex:1 1 220px;min-height:40px;border-radius:8px}
+.seg{display:flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{min-height:38px;padding:0 15px;border:0;border-left:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:700}
+.seg button:first-child{border-left:0}.seg button[aria-pressed=true]{background:var(--sel);color:#fff}.seg button:focus-visible{outline-offset:-3px}
+.co{margin-top:22px}.co:first-child{margin-top:10px}
 .co header{all:unset;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;border-bottom:4px solid var(--k);padding-bottom:10px}
 .co h3{font-size:clamp(17px,1.7vw,21px)}
 .co header{cursor:pointer}.pb{display:flex;align-items:center;gap:12px;background:none;border:0;padding:6px 0;font:inherit;text-align:left;min-height:44px}
 .pb svg{flex:none;width:.95em;height:.95em;transition:transform .2s;transform:rotate(180deg)}.pb[aria-expanded=false] svg{transform:none}
+.co:first-child .pb{min-height:0;padding:0}
 .co h4{margin:20px 0 4px;font-size:15px;color:var(--dim)}
 .co header span{font-weight:800;margin-left:auto;font-variant-numeric:tabular-nums}
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,238px),1fr));gap:10px;margin-top:14px;padding:14px;border-radius:14px;background:var(--pan)}
@@ -173,7 +178,7 @@ summary small{display:block;font-size:14px;font-weight:600;color:var(--dim)}summ
 .ci.v{position:relative}.ci.v::after{content:"";position:absolute;right:4px;top:4px;width:10px;height:10px;pointer-events:none;border-radius:50%;background:#2fb52b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.4 10.4l3.2 3.1 6-6.7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;box-shadow:0 0 0 1px #fff}
 .ci .d{flex:none;width:46px;display:grid;place-items:center;border:0;background:none;color:inherit}.ci .d:hover{background:#ffffff2e}
 #sum{display:flex;align-items:baseline;gap:14px;margin:4px 0 0}#sum b{font:800 clamp(44px,7vw,76px)/1 Unbounded,sans-serif;color:var(--link)}#sum span{font-weight:700}
-#save{min-height:1.5em;margin-top:14px;font-size:14px;color:var(--dim)}
+#save{position:fixed;left:50%;bottom:18px;translate:-50%;z-index:9;margin:0;padding:8px 16px;border-radius:9px;font-size:14px;font-weight:700;background:var(--ink);color:var(--bg)}#save:empty{display:none}
 dialog{border:0;border-radius:22px;padding:24px;width:min(94vw,560px);background:var(--bg);color:var(--ink);max-height:90dvh;overflow:auto}
 dialog::backdrop{background:#0009}
 dialog h3{font-size:23px;display:flex;gap:14px;align-items:center;padding-right:48px}
@@ -206,5 +211,5 @@ footer{padding-block:28px 56px;color:var(--dim);font-size:14px}
 
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="data.js?v=dd46f901"></script><script src="marks.js?v=e2cb1526"></script><script src="app.js?v=c84ab98d"></script>
+<script src="data.js?v=dd46f901"></script><script src="marks.js?v=e2cb1526"></script><script src="app.js?v=2037a200"></script>
 </body></html>

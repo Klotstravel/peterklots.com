@@ -8,3 +8,4 @@
 header{padding-top:clamp(10px,1.6vw,20px)!important}header .home{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;color:#fff;font-weight:700;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}header .home:hover{text-decoration-thickness:2px}
 @media(max-width:380px){.vl button{grid-template-columns:26px minmax(0,1fr)!important;column-gap:8px!important;font-size:14px!important}.vl .fl{zoom:.8}.ci .x{font-size:12px!important;gap:6px!important;padding-left:10px!important}}
 @media(max-width:350px){.ci .x{font-size:10.6px!important;gap:5px!important}.ci small{font-size:11px!important}}
+@media(pointer:coarse) and (max-height:500px){.tap{display:none}.ci .x,.vl button,.fr.g{cursor:default}}

@@ -69,7 +69,7 @@ function initMap(){
   proj=miller().rotate([-11,0]).scale(W/(2*Math.PI)).translate([W/2,H*.62]);path=d3.geoPath(proj);
   g=svg.append('g');g.append('g').attr('class','L').selectAll('path').data(world).join('path').attr('d',path);
   g.append('path').attr('class','O');g.append('g').attr('class','D');g.append('g').attr('class','A');g.append('g').attr('class','P');svg.append('g').attr('class','T');
-  B=path.bounds({type:'FeatureCollection',features:world});km=Math.min(1,(W-16)/(B[1][0]-B[0][0]),(H-16)/(B[1][1]-B[0][1]));
+  B=path.bounds({type:'FeatureCollection',features:world});km=Math.max(.05,Math.min(1,(W-16)/(B[1][0]-B[0][0]),(H-16)/(B[1][1]-B[0][1])));
   zoom=d3.zoom().scaleExtent([km,60]).constrain(hold)
     .filter(e=>e.type=='wheel'?e.ctrlKey||e.metaKey:e.type.startsWith('touch')?full||e.touches.length>1||k>k0*1.05:!e.button)
     .on('zoom',e=>{k=e.transform.k;g.attr('transform',e.transform);el.classList.toggle('z',k>k0*1.05);scale(e.transform)});
@@ -108,7 +108,7 @@ function setFull(on){if(on==full)return;full=on;if(on)fy_=scrollY;document.docum
   $('fs').setAttribute('aria-expanded',on);$('fs').setAttribute('aria-label',on?'Свернуть карту':'Карта на весь экран');if(!on)scrollTo({top:fy_,behavior:'instant'});yArr()}
 const unfull=()=>HB&&history.state?.full?history.back():setFull(false);
 $('fs').onclick=()=>{if(full)return unfull();if(HB)history.pushState({full:1},'');setFull(true)};
-addEventListener('popstate',()=>setFull(!!history.state?.full));addEventListener('keydown',e=>{if(e.key=='Escape'&&full&&!$('dlg').open)unfull()});
+addEventListener('popstate',()=>{if($('dlg').open)$('dlg').close();setFull(!!history.state?.full)});addEventListener('keydown',e=>{if(e.key=='Escape'&&full&&!$('dlg').open)unfull()});
 if(HB&&history.state?.full)history.replaceState(null,'');
 // Заморские территории Франции и Норвегии на карте отдельно от самих стран
 function split(f){const O={250:['gf','gp','mq','re','yt'],578:['sj']}[f.id];if(!O)return[f];const m={},main=[];
@@ -197,7 +197,7 @@ $('cl').onclick=$('vl').onclick=e=>{const h=e.target.closest('[data-p]');if(h){c
 /* ---------- окно страны ---------- */
 $('fy').innerHTML='<option value="">Год</option>'+Array.from({length:new Date().getFullYear()-1981},(_,i)=>`<option>${new Date().getFullYear()-i}</option>`).join('');
 $('fm').innerHTML='<option value="">Месяц, если помню</option>'+MN.map((m,i)=>`<option value="${String(i+1).padStart(2,'0')}">${m}</option>`).join('');
-function open_(c){if(VIEW&&innerWidth<=640)return; // на телефоне карточка страны не открывается
+function open_(c){if(VIEW&&matchMedia('(max-width:640px),(pointer:coarse) and (max-height:500px)').matches)return; // на телефоне карточка страны не открывается
   cur=c;drawDlg();if(!$('dlg').open)$('dlg').showModal()}
 function drawDlg(){
   const c=cur,s=status(c),tt=trips(c).reverse(),left=FLIGHTS.map((f,i)=>i).filter(i=>AIRPORTS[FLIGHTS[i][1]][1]==c||AIRPORTS[FLIGHTS[i][2]][1]==c),all=left.length;
