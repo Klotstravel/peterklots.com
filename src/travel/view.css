@@ -5,7 +5,7 @@
 .ci .x>span:last-child{overflow-wrap:anywhere}.ci .x{padding:7px 3px 7px 12px!important;gap:8px!important;font-size:13px;letter-spacing:-.015em}}
 @font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(fonts/manrope.woff2) format("woff2")}
 @font-face{font-family:Unbounded;font-weight:200 900;font-display:swap;src:url(fonts/unbounded.woff2) format("woff2")}
-header{padding-top:clamp(10px,1.6vw,20px)!important}header .home{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;color:#fff;font-weight:700;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}header .home:hover{text-decoration-thickness:2px}
+body>header{padding-top:clamp(10px,1.6vw,20px)!important}header .home{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;color:#fff;font-weight:700;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}header .home:hover{text-decoration-thickness:2px}
 @media(max-width:380px){.vl button{grid-template-columns:26px minmax(0,1fr)!important;column-gap:8px!important;font-size:14px!important}.vl .fl{zoom:.8}.ci .x{font-size:12px!important;gap:6px!important;padding-left:10px!important}}
 @media(max-width:350px){.ci .x{font-size:10.6px!important;gap:5px!important}.ci small{font-size:11px!important}}
 @media(pointer:coarse) and (max-height:500px){.tap{display:none}.ci .x,.vl button,.fr.g{cursor:default}}
