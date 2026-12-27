@@ -42,8 +42,8 @@ if has('marks.json'):
         + json.dumps(marks, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c') + ';\n')
 
 PHONE = open(os.path.join(HERE, 'view.css'), encoding='utf-8').read()
-HEAD = '''<meta name="robots" content="noindex">
-<meta name="description" content="Карта перелётов и стран, где побывал Петр Клоц.">
+HEAD = '''<meta name="robots" content="index, follow">
+<meta name="description" content="Путешествия Петра Клоца с 2008 года: 70 стран, карта всех перелётов, списки по годам и видео.">
 <link rel="canonical" href="https://peterklots.com/travel/">
 <link rel="icon" href="../img/favicon.png" type="image/png">
 <meta property="og:type" content="website"><meta property="og:title" content="История моих путешествий">
