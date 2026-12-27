@@ -1,0 +1,54 @@
+<style>
+#vb{position:absolute;right:max(16px,3vw);top:16px;height:40px;padding:0 16px 0 13px;border:0;border-radius:9px;background:var(--blue);color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#vb:hover{filter:brightness(1.12)}#vb::before{content:"";width:0;height:0;border:solid #0000;border-width:7px 0 7px 11px;border-left-color:#fff}#vb::after{content:"";position:absolute;inset:-4px}
+@media(max-width:640px){#vb{right:12px;top:8px;height:34px;font-size:13px;padding:0 12px 0 10px;gap:7px}#vb::before{border-width:6px 0 6px 9px}}
+.full #vb{right:12px;top:12px;height:44px;font-size:15px}
+#vd{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:#061a40;color:#fff;overflow:hidden;overscroll-behavior:contain}
+#vd:focus{outline:none}#vd::backdrop{background:#061a40}html:has(#vd[open]){background:#061a40}
+#vd[open]{display:flex;justify-content:center;align-items:center;gap:26px}
+#vy{display:flex;flex-direction:column;gap:4px;width:118px;max-height:calc(100dvh - 40px);overflow-y:auto;scrollbar-width:none}
+#vy button{flex:0 1 38px;min-height:27px;border:0;border-radius:8px;background:none;color:#cfe0ff;font-weight:700;font-size:15px;text-align:left;padding:0 14px;font-variant-numeric:tabular-nums}
+#vy button:hover{background:#ffffff1f}#vy button[aria-pressed=true]{background:#fff;color:#0a2a63}
+#vs{position:relative;height:calc(100dvh - 40px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#08224e}
+#vv{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+#vp{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border:0;border-radius:50%;background:#0009;pointer-events:none;opacity:0;transition:opacity .15s}
+#vp::before{content:"";position:absolute;left:33px;top:23px;border:solid #0000;border-width:19px 0 19px 29px;border-left-color:#fff}
+#vs.ps #vp{opacity:1}
+#vc{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:4px;padding:0 6px 0 16px;height:44px}
+#vr{flex:1;height:44px;min-height:0;margin:0;padding:0;border:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;--p:0%}
+#vr::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p),#ffffff4d var(--p))}
+#vr::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p),#ffffff4d var(--p))}
+#vr::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#fff}
+#vr::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+#vm,#vx{flex:none;width:44px;height:44px;border:0;padding:11px;background:none;color:#fff}#vm svg,#vx svg{display:block;width:22px;height:22px}
+#vm .of,#vm[aria-pressed=true] .on{display:none}#vm[aria-pressed=true] .of{display:block}
+#vx{position:absolute;right:18px;top:18px;border-radius:50%;background:#ffffff26}#vx:hover{background:#ffffff40}
+#ve{position:absolute;inset:auto 24px 60px;margin:0;text-align:center;font-weight:700}#ve:empty{display:none}
+@media(max-width:760px),(pointer:coarse) and (max-height:500px){#vy{display:none}#vs{width:100vw;height:100dvh;aspect-ratio:auto;border-radius:0;background:#08224e}#vx{right:10px;top:calc(8px + env(safe-area-inset-top));background:#0006}#vc{bottom:env(safe-area-inset-bottom)}}
+@media(min-width:761px) and (max-width:900px) and (min-height:501px){#vs{height:auto;width:min(calc((100dvh - 40px)*9/16),calc(100vw - 290px))}}
+@media(max-height:760px){#vv{height:calc(100% - 44px)}}
+@media(max-height:760px) and (min-width:761px) and (min-height:501px){#vs{height:calc(100dvh - 24px);width:calc((100dvh - 68px)*9/16);aspect-ratio:auto}}
+</style>
+<dialog id="vd" aria-label="Видео о путешествиях"><div id="vy" role="group" aria-label="Год видео"></div>
+<div id="vs"><video id="vv" playsinline preload="none"></video><span id="vp"></span><p id="ve" role="status"></p><div id="vc"><input id="vr" type="range" min="0" max="1000" value="0" aria-label="Место в видео"><button id="vm" aria-pressed="false" aria-label="Выключить звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4 4 0 010 6M18 6.500a7.500 7.500 0 010 11"/><path class="of" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div></div>
+<button id="vx" aria-label="Закрыть видео"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
+<script>
+(()=>{const V=/*VIDEOS*/{},q=i=>document.getElementById(i),d=q('vd'),v=q('vv'),s=q('vs'),r=q('vr'),b=q('vb'),name=y=>y=='all'?'Все годы':y;let y0='',drag=false;d.tabIndex=-1;if(history.state?.vd)history.replaceState(null,'');
+let year='all';const label=()=>{year=document.querySelector('#years [aria-pressed=true]')?.dataset.y||'all';b.hidden=!V[year];b.textContent=year=='all'?'Видео: все годы':'Видео: '+year};
+new MutationObserver(label).observe(document.querySelector('#years .w'),{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});label();
+q('vy').innerHTML=['all',...Object.keys(V).filter(y=>y!='all').sort().reverse()].filter(y=>V[y]).map(y=>`<button data-v="${y}">${name(y)}</button>`).join('');
+const paused=()=>s.classList.toggle('ps',v.paused||v.ended),bar=()=>{if(!drag&&v.duration)r.value=v.currentTime/v.duration*1000;r.style.setProperty('--p',r.value/10+'%')};
+const play=()=>v.play().catch(paused);
+const load=y=>{y0=y;q('ve').textContent='';v.poster='video/'+y+'.jpg?v='+V[y][1];v.src='video/'+y+'.mp4?v='+V[y][0];r.value=0;bar();q('vy').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==y));s.classList.remove('ps');play()};
+const close=()=>{if(d.open)d.close()};
+b.onclick=()=>{d.showModal();d.focus({preventScroll:true});history.pushState({vd:1},'');load(year)};
+q('vy').onclick=e=>{const x=e.target.closest('[data-v]');if(x){load(x.dataset.v);if(e.detail)d.focus({preventScroll:true})}};
+q('vx').onclick=close;d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();if(history.state?.vd)history.back();b.focus({preventScroll:true})});
+addEventListener('popstate',close);
+v.onclick=()=>v.paused||v.ended?play():v.pause();['play','playing','pause','ended'].forEach(e=>v.addEventListener(e,paused));v.addEventListener('timeupdate',bar);
+v.addEventListener('error',()=>{if(v.getAttribute('src'))q('ve').textContent='Видео не загрузилось. Проверьте интернет и откройте его ещё раз.'});
+r.oninput=()=>{drag=true;if(v.duration)v.currentTime=r.value/1000*v.duration;bar()};r.onchange=()=>{drag=false};
+q('vm').onclick=()=>{v.muted=!v.muted;q('vm').setAttribute('aria-pressed',v.muted);q('vm').setAttribute('aria-label',v.muted?'Включить звук':'Выключить звук')};
+d.addEventListener('keydown',e=>{if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();v.onclick()}});
+d.addEventListener('click',e=>{if(e.target==d)close()})})()
+</script>

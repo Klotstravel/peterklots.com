@@ -9,3 +9,4 @@ body>header{padding-top:clamp(10px,1.6vw,20px)!important}header .home{display:in
 @media(max-width:380px){.vl button{grid-template-columns:26px minmax(0,1fr)!important;column-gap:8px!important;font-size:14px!important}.vl .fl{zoom:.8}.ci .x{font-size:12px!important;gap:6px!important;padding-left:10px!important}}
 @media(max-width:350px){.ci .x{font-size:10.6px!important;gap:5px!important}.ci small{font-size:11px!important}}
 @media(pointer:coarse) and (max-height:500px){.tap{display:none}.ci .x,.vl button,.fr.g{cursor:default}}
+@media(max-width:350px){.full #ar{font-size:13px!important;padding:0 10px!important}.full #fs{padding:0 12px!important;font-size:14px!important}}

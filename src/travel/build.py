@@ -76,6 +76,8 @@ if has('index.html'):
     k = s.index('<p id="di">')
     s = s[:i] + '<div id="ds" hidden></div>' + s[k:]
     h('<form id="df">', '<form id="df" hidden>')
+    h('<button id="fs"', '<button id="vb" hidden></button><button id="fs"')
+    h('</body>', '<!--video--><!--/video-->\n</body>')
     k = s.index('</style></head>')
     s = s[:k] + PHONE + s[k:]
     put('index.html', s)
@@ -85,6 +87,12 @@ p = os.path.join(OUT, 'index.html')
 s = open(p, encoding='utf-8').read()
 for f in ('app.js', 'data.js', 'marks.js'):
     s = re.sub(r'src="' + re.escape(f) + r'[^"]*"', f'src="{f}?v={sha(os.path.join(OUT, f))[:8]}"', s)
+# ролики: travel/video/ГОД.mp4 и ГОД.jpg (all - все годы); кнопка есть только у тех лет, для которых ролик лежит в папке
+VID = os.path.join(OUT, 'video')
+vids = {f[:-4]: [sha(os.path.join(VID, f))[:8], sha(os.path.join(VID, f[:-4] + '.jpg'))[:8]] for f in sorted(os.listdir(VID)) if f.endswith('.mp4')}
+block = open(os.path.join(HERE, 'video.html'), encoding='utf-8').read().replace('/*VIDEOS*/{}', json.dumps(vids, separators=(',', ':')))
+s, n = re.subn(r'<!--video-->.*?<!--/video-->', lambda m: '<!--video-->' + block + '<!--/video-->', s, flags=re.S)
+assert n == 1, n
 # число стран сразу в разметке, чтобы при загрузке не мелькало другое
 stays = json.loads(re.search(r'const STAYS=(\{.*\});', open(os.path.join(OUT, 'data.js'), encoding='utf-8').read())[1])
 marks = json.loads(re.search(r'window\.MARKS=(.*);', open(os.path.join(OUT, 'marks.js'), encoding='utf-8').read())[1])
