@@ -595,7 +595,8 @@ cv.addEventListener('click',e=>{const o=hit(e);if(!o){if(sel){sel=null;draw()}re
  if(o.type==='many'){if(o.same){sel=o.key;if(rel()<9)zoomTo(o.list[0].x,o.list[0].y,20*u,true);draw()}else fitTo(o.list,rel()*2);return}
  openGlass(o)});
 function openGlass(o){const g=o.list[o.at||0];if(g.k===null){say(g.n+' - фото скоро появится');return}
- const ks=o.list.filter(x=>x.k!==null);list=ks.map(x=>x.k);pos=list.indexOf(g.k);show();$('dlg').showModal()}
+ // Back / Next go through the whole collection, as when a glass is opened from the list
+ list=[...main.querySelectorAll('.g:not([hidden])')].map(x=>+x.dataset.k);pos=list.indexOf(g.k);show();$('dlg').showModal()}
 // "show on map" link under a single glass
 $('dlg').querySelector('.ctl').insertAdjacentHTML('afterend','<button id="showmap">Показать на карте</button>');
 $('showmap').onclick=()=>{const k=list[pos];$('dlg').close();reset();
