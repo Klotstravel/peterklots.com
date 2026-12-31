@@ -219,7 +219,7 @@ body.m header.q #tabs .pair #qbtn{background:#fff;color:var(--blue)}
 #qbtn svg{width:20px;height:20px}
 body.m .stat{display:block;order:3;flex:1 1 auto;width:auto;font-size:14px}
 body.m header .home{display:inline-block;order:2;margin:0 0 0 auto;font-size:13px}
-body.m #q{display:none;order:5;width:100%;margin:6px 0 0;font-size:16px}
+body.m #q{display:none;width:100%;margin:7px 0 0;font-size:16px}
 body.m header.q #q{display:block}
 body.m #tabs{margin-top:7px;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
 body.m #tabs button,body.m #tabs #menu,body.m #tabs #mapbtn{display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:1px 2px 0;font-size:12.5px;line-height:1.1;white-space:nowrap;border-radius:7px}
@@ -406,6 +406,7 @@ const top1=head.querySelector('.top'),qbtn=$('qbtn');
 const pair=document.createElement('div');pair.className='pair';$('menu').before(pair);pair.append($('menu'),qbtn);
 function mode(){body.classList.toggle('m',mq.matches);body.classList.remove('up');menu(false);
  if(home){mq.matches?top1.appendChild(home):head.prepend(home)}
+ (mq.matches?head:top1).appendChild($('q'));
  cur='';spy();fitIntro()}
 mq.addEventListener('change',mode);mode();
 new ResizeObserver(()=>body.style.setProperty('--hh',head.offsetHeight+'px')).observe(head);
