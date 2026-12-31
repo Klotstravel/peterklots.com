@@ -453,6 +453,16 @@ function shapes(topo){const F=topojson.feature(topo,topo.objects.countries).feat
   polys.forEach(p=>{const q={type:'Polygon',coordinates:p},a=M.path.area(q);if(a>ba){ba=a;big=q}});
   const mine=ru[f.properties.name];if(!big)big=f.geometry;
   return {p:new Path2D(M.path(f)||''),b:M.path.bounds(f),c:M.path.centroid(big),bb:M.path.bounds(big),g:big,a:ba,name:mine&&mine.n,col:mine&&COL[mine.r]}})}
+function admin(topo){const o=topo.objects.adm;
+ return {lines:new Path2D(M.path(topojson.mesh(topo,o,(a,b)=>a!==b))||''),
+  names:topojson.feature(topo,o).features.map(f=>{const g=f.geometry,polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;let big=null,ba=-1;
+   polys.forEach(p=>{const q={type:'Polygon',coordinates:p},a=M.path.area(q);if(a>ba&&d3.geoArea(q)<2*Math.PI){ba=a;big=q}});
+   return big&&{n:f.properties.n,c:M.path.centroid(big),w:M.path.bounds(big),a:ba}}).filter(Boolean).sort((a,b)=>b.a-a.a)}}
+// names of regions and states go in after the glasses, only where there is room
+function regionNames(taken){const f=`600 ${ph()?10.5:11.5}px Manrope,sans-serif`;cx.font=f;
+ for(const r of M.adm.names){const x=sx(r.c[0]),y=sy(r.c[1]);if(x<0||x>MW||y<0||y>MH)continue;cx.font=f;
+  if((r.w[1][0]-r.w[0][0])*T.k<Math.min(90,cx.measureText(r.n).width*.8))continue;
+  for(const dy of [0,-18,18])if(text(r.n,x,y+dy,f,'#6d7492',taken))break}}
 const tint=h=>'#'+[1,3,5].map(i=>Math.round(255-(255-parseInt(h.slice(i,i+2),16))*.42).toString(16).padStart(2,'0')).join('');
 const atl={};
 function atlasImg(i){let a=atl[i];if(!a){a=atl[i]=new Image();a.onload=draw;a.src=`a/t${String(i).padStart(3,'0')}.jpg`}return a.complete&&a.naturalWidth?a:null}
@@ -468,10 +478,12 @@ function paint(){pending=0;const dpr=Math.min(2,devicePixelRatio||1),k=rel();
  const vis=set.filter(f=>f.b[1][0]>=x0&&f.b[0][0]<=x1&&f.b[1][1]>=y0&&f.b[0][1]<=y1);
  cx.setTransform(dpr*T.k,0,0,dpr*T.k,dpr*T.x,dpr*T.y);cx.lineJoin='round';cx.lineWidth=(k>5?1.2:.7)/T.k;
  for(const f of vis){cx.fillStyle=f.col?tint(f.col):'#dededb';cx.fill(f.p);cx.strokeStyle=f.col?'#8d93a8':'#fff';cx.stroke(f.p)}
+ if(k>2.6&&!M.adm&&!M.admw)M.admw=script('map/adm.js').then(()=>{M.adm=admin(ADM);draw()}).catch(()=>{M.admw=null});
+ if(k>2.6&&M.adm){cx.strokeStyle='#6d7492';cx.lineWidth=(k>9?1:.7)/T.k;cx.stroke(M.adm.lines)}
  cx.setTransform(dpr,0,0,dpr,0,0);
  drawn=[];const taken=[];
  if(k<1.8&&!hi)regions(taken);else if(k<5&&!hi)countriesLayer(taken);else glassLayer(taken,k);
- if(k>=1.8)names(vis,taken,k)}
+ if(k>=1.8)names(vis,taken,k);if(k>=7&&M.adm)regionNames(taken)}
 const overlap=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
 function text(str,x,y,font,color,taken,force){cx.font=font;const w=cx.measureText(str).width,r=[x-w/2-2,y-9,x+w/2+2,y+9];
  if(!force&&(taken.some(t=>overlap(t,r))))return false;taken.push(r);
