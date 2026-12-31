@@ -232,6 +232,12 @@ body.m aside{display:block;position:fixed;top:0;bottom:0;left:0;right:auto;width
 body.m aside.open{transform:none;visibility:visible;transition:transform .3s ease}
 body.m #shade{display:block;position:fixed;inset:0;z-index:19;background:#161a34;opacity:0;pointer-events:none;touch-action:none;transition:opacity .3s ease}
 body.m #shade.open{opacity:.45;pointer-events:auto}
+/* phones: four glasses in a row, clear break before the next country */
+body.m .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 2px}
+body.m .g em,body.m .nf em{font-size:11px;line-height:1.2;padding-inline:1px}
+body.m .nf small{font-size:9.5px}
+body.m .nf .box{gap:3px;border-radius:8px}
+body.m section[data-r]+section[data-r]{margin-top:34px}
 header .home{display:inline-block;color:#fff;font-weight:700;font-size:14px;text-underline-offset:4px;margin-bottom:6px}
 @media(max-height:500px){header .home{display:none}}
 </style>
