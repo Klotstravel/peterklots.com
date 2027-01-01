@@ -151,8 +151,8 @@ h1{font-size:clamp(24px,3.2vw,40px)}
 #about p{font-size:clamp(16px,1.6vw,18px);line-height:1.65;max-width:75ch;margin-top:16px}
 body.searching #about{display:none}
 #zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 12px);background:#fff;overflow:hidden}
-#zoom[open]{display:flex;flex-direction:column;align-items:center;gap:8px}
-#zstage{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#zoom[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + max(16px,6vh))}
+#zstage{position:relative;flex:0 1 calc((100vw - 16px)*1.264);min-height:0;width:100%;overflow:hidden;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #zstage.in{cursor:grab}
 #zimg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 #zcap{display:flex;flex-direction:column;align-items:center;min-height:42px;text-align:center}
@@ -519,7 +519,7 @@ $('home').onclick=()=>{menu(false);setUp(false);reset();main.scrollTop=0;side.sc
 // photos of the collection: one viewer with arrows, swipe and zoom
 const Z={list:[],i:0,s:1,x:0,y:0,id:0,p:new Map(),g:null};
 const zst=$('zstage'),zim=$('zimg');
-const ztitle=b=>{const m=b.dataset.src.match(/ab([1-8])\.jpg/);return m?`Шкафчик ${m[1]} из 8`:b.dataset.src.includes('abme')?'Петр у шкафа с коллекцией':'Так выглядела моя коллекция в Москве'};
+const ztitle=b=>{const m=b.dataset.src.match(/ab([1-8])\.jpg/);return m?`Шкафчик ${m[1]} из 8`:b.dataset.src.includes('abme')?'':'Так выглядела моя коллекция в Москве'};
 function zset(s,x,y){
  const W=zst.clientWidth,H=zst.clientHeight,nw=zim.naturalWidth||1,nh=zim.naturalHeight||1,f=Math.min(W/nw,H/nh);
  Z.s=s=Math.min(6,Math.max(1,s));const mx=Math.max(0,(nw*f*s-W)/2),my=Math.max(0,(nh*f*s-H)/2);
