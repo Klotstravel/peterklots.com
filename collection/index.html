@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="n t1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,7 +10,6 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Коллекция стопок">
 <meta property="og:description" content="Коллекция сувенирных стопок Петра Клоца">
 <meta property="og:image" content="https://peterklots.com/collection/a/abme.jpg"><meta property="og:url" content="https://peterklots.com/collection/">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* same family as the travel page: white, blue header, Unbounded headings; header fixed, country list and collection scroll separately */
 :root{color-scheme:light;--ink:#161a34;--dim:#5c6078;--line:#e3e3e8;--soft:#f4f4f3;--blue:#3047e6;--hot:#e6362b}
@@ -272,6 +271,145 @@ body.m .mbtn button{width:36px;height:36px}
 #tabs #mapbtn,#tabs #mapbtn:hover{background:#1f9d55;border-color:#1f9d55;color:#fff;font-weight:800}
 #tabs #mapbtn:hover{filter:brightness(1.1)}
 #tabs #menu,#tabs #menu:hover,#tabs #menu[aria-expanded=true]{background:#ffd23f;border-color:#ffd23f;color:#161a34;font-weight:800}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:swap;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:'Golos Text';font-weight:400;font-display:swap;src:url(fonts/golos-text-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Golos Text';font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:'Golos Text';font-weight:500;font-display:swap;src:url(fonts/golos-text-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Golos Text';font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:'Golos Text';font-weight:600;font-display:swap;src:url(fonts/golos-text-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-weight:600;font-display:swap;src:url(fonts/golos-text-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Golos Text';font-weight:600;font-display:swap;src:url(fonts/golos-text-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+html.t1{--bg:#fbf9f5;--sf:#f3efe7;--ink:#1c1a17;--dim:#1c1a17;--line:#e6e0d4;--acc:#a5583c;--fh:'Cormorant Garamond',Georgia,serif;--fb:'Golos Text',system-ui,sans-serif;--wh:500;--wb:400;--hs:1.18}
+
+html.n body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-weight:var(--wb)}
+html.n h1,html.n h2,html.n h3,html.n #capn{font-family:var(--fh);font-weight:var(--wh);letter-spacing:0}
+html.n header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none;padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:10px;padding-inline:max(16px,2.4vw)}
+html.n h1{font-size:calc(clamp(26px,3vw,38px)*var(--hs));line-height:1.05}
+html.n header .stat{color:var(--dim);font-weight:var(--wb);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+html.n header .home{color:var(--dim);font-weight:var(--wb)}
+html.n .stat .lost{background:none;padding:0}
+html.n #q{background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:var(--wb)}
+html.n #tabs{margin-top:16px;gap:4px}
+html.n #tabs button{background:none;color:var(--dim);font-weight:400;font-size:15px;border:0;border-bottom:1px solid transparent;border-radius:0;min-height:40px;padding-block:6px}
+html.n #tabs small{font-size:11px;font-weight:var(--wb);opacity:.65;letter-spacing:.04em}
+html.n #tabs button:hover{color:var(--ink);background:none}
+html.n #tabs button[aria-current=true]{background:none;color:var(--ink);border-bottom-color:var(--acc)}
+html.n #tabs #mapbtn,html.n #tabs #mapbtn:hover{background:var(--acc);border:1px solid var(--acc);color:var(--bg);border-radius:999px;font-weight:400;filter:none}
+html.n #tabs #menu,html.n #tabs #menu:hover,html.n #tabs #menu[aria-expanded=true]{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;font-weight:400}
+html.n #tabs .pair #qbtn,html.n header.q #tabs .pair #qbtn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px}
+html.n body.m #tabs button{font-size:13px;min-height:34px;border-bottom:1px solid transparent}
+html.n body.m #tabs button[aria-current=true]{border-bottom-color:var(--acc)}
+html.n body.m #tabs #mapbtn,html.n body.m #tabs #menu,html.n body.m #tabs .pair #qbtn{border:1px solid var(--line);border-radius:999px}
+html.n body.m #tabs #mapbtn{border-color:var(--acc)}
+html.n body.m h1{font-size:calc(21px*var(--hs))}
+html.n body.m header{padding-inline:12px;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+html.n body.m .stat{font-size:11px;letter-spacing:.1em}
+
+html.n aside{background:var(--bg);border-right:1px solid var(--line);padding-inline:8px}
+html.n aside h2{font-family:var(--fb);font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);border:0;padding-top:24px;padding-bottom:10px}
+html.n aside button{font-weight:var(--wb);font-size:14.5px;color:var(--ink);border-radius:999px;min-height:34px}
+html.n aside button:hover,html.n aside button[aria-current=true]{background:var(--sf);color:var(--ink)}
+html.n aside button b{font-weight:var(--wb);font-size:13px;color:var(--dim)}
+html.n .fl{border-radius:3px;box-shadow:0 0 0 1px #0000000f}
+html.n aside .fl{transform:scale(.82)}
+
+html.n main{padding-inline:max(16px,3vw)}
+html.n main h2,html.n #about h2{font-size:calc(clamp(32px,4.4vw,56px)*var(--hs));border:0;padding:60px 0 14px}
+html.n main h2 small{font:var(--wb) 12px var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+html.n h3{background:var(--bg);border-bottom:1px solid var(--line);font-size:calc(clamp(19px,2.1vw,24px)*var(--hs));padding:18px 0 12px}
+html.n h3 .fl{transform:scale(.75)}
+html.n h3 small{font:var(--wb) 12px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+html.n .lost{font-family:var(--fb);font-weight:400}
+html.n .grid{gap:30px 14px;padding-top:24px}
+html.n .g em,html.n .nf em{font-weight:var(--wb);font-size:13px;color:var(--ink);opacity:.82;padding-top:6px}
+html.n body.m .grid{gap:18px 4px;padding-top:16px}
+html.n body.m .g em,html.n body.m .nf em{font-size:11px;padding-top:3px}
+html.n body.m section[data-r]+section[data-r]{margin-top:44px}
+html.n .ph{mix-blend-mode:multiply}
+html.n #big{mix-blend-mode:multiply}
+html.n .nf .box{background:var(--sf);border:0;color:var(--dim);border-radius:16px}
+html.n .nf small,html.n .tag{font-weight:400}
+html.n #about p{font-weight:var(--wb)}
+
+html.n #maptoggle{background:none;color:var(--ink);font:var(--wh) calc(26px*var(--hs)) var(--fh);padding:40px 0 10px}
+html.n #maptoggle i{font:var(--wb) 12px var(--fb);color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
+html.n #maptoggle svg{display:none}
+html.n #mapbox{background:var(--bg);border-color:var(--line);border-radius:20px}
+html.n #mapbox.full{border-radius:0}
+html.n .mbtn button{background:var(--bg);color:var(--ink);border-color:var(--line);border-radius:999px;box-shadow:0 2px 10px #0001;font-weight:300}
+html.n #showmap{color:var(--acc);font-weight:400}
+html.n #dlg,html.n #zoom{background:var(--bg);color:var(--ink)}
+html.n #capn{font-size:calc(clamp(24px,3.6vw,36px)*var(--hs))}
+html.n #capc{font-weight:var(--wb)}
+html.n .ctl button{background:none;border:1px solid var(--line);border-radius:999px;font-weight:400;color:var(--ink)}
+html.n #close,html.n #zclose{background:var(--ink);border-color:var(--ink);color:var(--bg);border-radius:999px;font-weight:400}
+html.n main::after{content:"";display:block;height:80px}
+html.n #menu{background:none!important;color:var(--ink)!important;border-bottom-color:var(--line)!important}
+
+/* all text is black; countries semibold; no ovals */
+html.n header .stat{font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink)}
+html.n header .home{color:var(--ink)}
+html.n h1{font-weight:600}
+html.n #q{background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:6px 2px}
+html.n #q::placeholder{color:var(--ink);opacity:.65}
+html.n #tabs button{color:var(--ink);font-size:17px;border-bottom:1px solid var(--line)}
+html.n #tabs small{font-size:15px;opacity:1;letter-spacing:0}
+html.n #tabs button[aria-current=true]{border-bottom:3px solid var(--acc);font-weight:500}
+html.n #tabs #mapbtn,html.n #tabs #mapbtn:hover{background:none;color:var(--acc);border:0;border-bottom:3px solid var(--acc);border-radius:0;font:600 24px var(--fh);flex-direction:row;gap:9px}
+#tabs #mapbtn svg,#tabs #menu svg{width:20px;height:20px;flex:none}
+html.n #tabs #menu svg{display:none}
+html.n body.m #tabs button{font-size:14px;border-bottom:1px solid var(--line);border-radius:0}
+html.n body.m #tabs button[aria-current=true]{border-bottom:3px solid var(--acc)}
+html.n body.m #tabs small{font-size:13px}
+html.n body.m #tabs #mapbtn{border:0;border-bottom:3px solid var(--acc);border-radius:0;font-size:20px}
+html.n body.m #tabs #menu{border:0!important;border-bottom:1px solid var(--ink)!important;border-radius:0;font-weight:500}
+html.n body.m #tabs #menu svg{display:block;width:16px;height:16px}
+html.n body.m #tabs .pair #qbtn,html.n body.m header.q #tabs .pair #qbtn{border:0;border-bottom:1px solid var(--ink);border-radius:0;color:var(--ink)}
+html.n body.m .stat{font-size:14px;letter-spacing:0}
+
+html.n aside h2{font:600 27px/1.2 var(--fh);letter-spacing:0;text-transform:none;color:var(--ink);padding:26px 8px 8px;border-bottom:1px solid var(--ink);margin:0 4px 6px}
+html.n aside button{font-weight:500;font-size:15px;border-radius:3px}
+html.n aside button b{font-size:15px;font-weight:400;color:var(--ink)}
+html.n body.m aside button{font-size:17px}
+
+html.n main h2,html.n #about h2{font-weight:600}
+html.n main h2{align-items:baseline;gap:4px 22px}
+html.n main h2 small{font:500 30px var(--fh);letter-spacing:0;text-transform:none;color:var(--ink)}
+html.n h3{font-weight:600;font-size:32px}
+html.n h3 small{font:500 22px var(--fh);letter-spacing:0;text-transform:none;color:var(--ink)}
+html.n body.m main h2 small{font-size:21px}
+html.n body.m h3{font-size:25px}
+html.n body.m h3 small{font-size:18px}
+html.n .g em,html.n .nf em{opacity:1;font-size:14px}
+html.n body.m .g em,html.n body.m .nf em{font-size:11.5px}
+html.n .nf .box,html.n .nf small{color:var(--ink)}
+html.n #maptoggle{font-weight:600;font-size:34px}
+html.n #maptoggle i{font:400 15px var(--fb);color:var(--ink);letter-spacing:0;text-transform:none}
+html.n #mapbox{border-radius:4px}
+html.n .mbtn button,html.n .ctl button,html.n #close,html.n #zclose{border-radius:3px}
+html.n #showmap{font-weight:500}
+html.n #capn{font-weight:600}
+@media(max-width:350px){html.n body.m #tabs button{font-size:12px;gap:3px}html.n body.m #tabs small{font-size:11px}html.n body.m #tabs #mapbtn{font-size:17px}html.n body.m #tabs .pair #menu svg{display:none}}
+/* clear current country, bold counts, less air above the story, count on the title's baseline */
+html.n aside button[aria-current=true],html.n aside button[aria-current=true]:hover{background:var(--acc);color:#fff;font-weight:600}
+html.n aside button[aria-current=true] b{color:#fff}
+html.n aside button b{font-weight:600}
+html.n h3 small,html.n body.m h3 small{font-weight:700}
+@media(min-width:761px){
+ html.n body:not(.m) #about h2{padding-top:18px}
+ html.n body:not(.m) .top{align-items:baseline}
+ html.n body:not(.m) #q{align-self:center}
+}
 header .home{display:inline-block;color:#fff;font-weight:700;font-size:14px;text-underline-offset:4px;margin-bottom:6px}
 @media(max-height:500px){header .home{display:none}}
 </style>
@@ -292,6 +430,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pl=(n,a)=>a[n%10==1&&n%100!=11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
 const st=n=>n+' '+pl(n,['стопка','стопки','стопок']), cn=n=>n+' '+pl(n,['страна','страны','стран']);
+const THEMES=[null,{font:'"Golos Text"',sea:'#e9e6df',other:'#f8f6f1',mine:'#ddd0bd',edge:'#b9ad98',adm:'#a89c88',halo:'#fbf9f5dd',ink:'#1c1a17',dim:'#1c1a17',bub:'#fffdf9',bubR:'#a5583c',bubT:'#1c1a17',ring:'#a5583c',badge:'#a5583c'}];
+let TH=THEMES[1];
+const mf=f=>TH?f.replace(/^800/,'500').replace(/^600/,'400').replace('Manrope',TH.font):f;
 const COL={'Европа':'#8fa8ff','Россия':'#ff6a5e','Азия':'#ff9f1c','Северная Америка':'#2fd0c4','Южная Америка':'#b794ff','Африка':'#ff7f9a','Австралия':'#5fd0ff'};
 const flag=(i,w)=>`<span class="fl" aria-hidden="true" style="background-position:${-(i%16)*w}px ${-Math.floor(i/16)*w*.75}px"></span>`;
 const R=[...new Set(C.map(c=>c.r))].map(n=>({n,l:C.map((c,i)=>({...c,id:i})).filter(c=>c.r===n).sort((a,b)=>a.n.localeCompare(b.n,'ru'))}));
@@ -465,7 +606,7 @@ function admin(topo){const o=topo.objects.adm;
    polys.forEach(p=>{const q={type:'Polygon',coordinates:p},a=M.path.area(q);if(a>ba&&d3.geoArea(q)<2*Math.PI){ba=a;big=q}});
    return big&&{n:f.properties.n,c:M.path.centroid(big),w:M.path.bounds(big),a:ba}}).filter(Boolean).sort((a,b)=>b.a-a.a)}}
 // names of regions and states go in after the glasses, only where there is room
-function regionNames(taken){const f=`600 ${ph()?10.5:11.5}px Manrope,sans-serif`;cx.font=f;
+function regionNames(taken){const f=mf(`600 ${ph()?10.5:11.5}px Manrope,sans-serif`);cx.font=f;
  for(const r of M.adm.names){const x=sx(r.c[0]),y=sy(r.c[1]);if(x<0||x>MW||y<0||y>MH)continue;cx.font=f;
   if((r.w[1][0]-r.w[0][0])*T.k<Math.min(90,cx.measureText(r.n).width*.8))continue;
   for(const dy of [0,-18,18])if(text(r.n,x,y+dy,f,'#6d7492',taken))break}}
@@ -483,10 +624,10 @@ const layer=()=>{const c=document.createElement('canvas');return {c,x:c.getConte
 let base=layer(),next=layer(),snap=layer(),globe=null,moving=false,job=0,baseKey='';
 const fit=l=>{if(l.c.width!==cv.width||l.c.height!==cv.height){l.c.width=cv.width;l.c.height=cv.height}};
 const onScreen=set=>{const x0=-T.x/T.k,y0=-T.y/T.k,x1=(MW-T.x)/T.k,y1=(MH-T.y)/T.k;return set.filter(f=>f.b[1][0]>=x0&&f.b[0][0]<=x1&&f.b[1][1]>=y0&&f.b[0][1]<=y1)};
-function prepare(g,dpr,k){g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#a9d6f2';g.fillRect(0,0,MW,MH);
+function prepare(g,dpr,k){g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=TH?TH.sea:'#a9d6f2';g.fillRect(0,0,MW,MH);
  g.setTransform(dpr*T.k,0,0,dpr*T.k,dpr*T.x,dpr*T.y);g.lineJoin='round';g.lineWidth=(k>5?1.2:.7)/T.k}
-function land(g,f){g.fillStyle=f.col?LAND[f.col]:'#ebeae4';g.fill(f.p);g.strokeStyle=f.col?'#8d93a8':'#aeb1ba';g.stroke(f.p)}
-function borders(g,k){if(k>2.6&&M.adm){g.strokeStyle='#6d7492';g.lineWidth=(k>9?1:.7)/T.k;g.stroke(M.adm.lines)}}
+function land(g,f){g.fillStyle=f.col?(TH?TH.mine:LAND[f.col]):(TH?TH.other:'#ebeae4');g.fill(f.p);g.strokeStyle=TH?TH.edge:f.col?'#8d93a8':'#aeb1ba';g.stroke(f.p)}
+function borders(g,k){if(k>2.6&&M.adm){g.strokeStyle=TH?TH.adm:'#6d7492';g.lineWidth=(k>9?1:.7)/T.k;g.stroke(M.adm.lines)}}
 // detailed coastline: drawn off screen a little at a time, shown when complete
 function refine(id,dpr,k){const list=onScreen(M.hi);fit(next);prepare(next.x,dpr,k);let i=0;
  const step=()=>{if(id!==job)return;const t=performance.now();while(i<list.length&&performance.now()-t<8)land(next.x,list[i++]);
@@ -501,8 +642,8 @@ function loadFine(){const out=[],ru={};C.forEach(c=>{const e=EN[c.n];if(e&&c.n!=
  try{const w=new Worker('map/worker.js');w.onmessage=e=>{if(e.data)add(e.data);else{w.terminate();done()}};w.onerror=()=>{w.terminate();out.length=0;here()}}catch(e){here()}}
 // while the map is being moved: the last picture follows the finger, nothing is redrawn
 function follow(dpr){if(!globe){const h=M.y1-M.y0,c=document.createElement('canvas'),g=c.getContext('2d');c.width=2000;c.height=Math.round(2*h);
-   g.fillStyle='#a9d6f2';g.fillRect(0,0,c.width,c.height);g.setTransform(2,0,0,2,0,-2*M.y0);for(const f of M.lo){g.fillStyle=f.col?LAND[f.col]:'#ebeae4';g.fill(f.p)}globe=c}
- cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#a9d6f2';cx.fillRect(0,0,MW,MH);
+   g.fillStyle=TH?TH.sea:'#a9d6f2';g.fillRect(0,0,c.width,c.height);g.setTransform(2,0,0,2,0,-2*M.y0);for(const f of M.lo){g.fillStyle=f.col?(TH?TH.mine:LAND[f.col]):(TH?TH.other:'#ebeae4');g.fill(f.p)}globe=c}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=TH?TH.sea:'#a9d6f2';cx.fillRect(0,0,MW,MH);
  cx.drawImage(globe,T.x,T.y+M.y0*T.k,1000*T.k,(M.y1-M.y0)*T.k);
  const S=snap.T;if(S){const q=T.k/S.k;cx.setTransform(1,0,0,1,0,0);cx.drawImage(snap.c,dpr*(T.x-S.x*q),dpr*(T.y-S.y*q),snap.c.width*q,snap.c.height*q)}}
 function keep(){fit(snap);snap.x.clearRect(0,0,snap.c.width,snap.c.height);snap.x.drawImage(cv,0,0);snap.T=T}
@@ -521,22 +662,22 @@ function paint(){pending=0;const dpr=Math.min(2,devicePixelRatio||1),k=rel();
 const overlap=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
 function text(str,x,y,font,color,taken,force){cx.font=font;const w=cx.measureText(str).width,r=[x-w/2-2,y-9,x+w/2+2,y+9];
  if(!force&&(taken.some(t=>overlap(t,r))))return false;taken.push(r);
- cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=3.5;cx.strokeStyle='#ffffffee';cx.lineJoin='round';cx.strokeText(str,x,y);cx.fillStyle=color;cx.fillText(str,x,y);return true}
+ cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=3.5;cx.strokeStyle=TH?TH.halo:'#ffffffee';cx.lineJoin='round';cx.strokeText(str,x,y);cx.fillStyle=TH?(color==='#82828a'||color==='#6d7492'?TH.dim:TH.ink):color;cx.fillText(str,x,y);return true}
 function names(vis,taken,k){for(const f of [...vis].sort((a,b)=>!a.col-!b.col||b.a-a.a)){if(!f.name)continue;
   const w=(f.bb[1][0]-f.bb[0][0])*T.k;if(w<34)continue;
   // keep the name on screen while a big country fills the view
   let x=sx(f.c[0]),y=sy(f.c[1]);if(w>MW&&(x<0||x>MW||y<0||y>MH)){
    if(!d3.geoContains(f.g,M.proj.invert([(MW/2-T.x)/T.k,(MH/2-T.y)/T.k])))continue;x=Math.max(60,Math.min(MW-60,x));y=Math.max(24,Math.min(MH-24,y))}
   if(x<0||x>MW||y<0||y>MH)continue;
-  for(const dy of [0,26,-26,48])if(text(f.name.toUpperCase(),x,y+dy,`${f.col?800:600} ${ph()?11:12.5}px Manrope,sans-serif`,f.col?'#565d7e':'#82828a',taken))break}}
-function bubble(x,y,n,color,r){cx.beginPath();cx.arc(x,y,r,0,7);cx.lineWidth=6;cx.strokeStyle='#0000001c';cx.stroke();cx.fillStyle=color;cx.fill();cx.lineWidth=2.5;cx.strokeStyle='#fff';cx.stroke();
- cx.fillStyle='#161a34';cx.font=`800 ${r>19?14:r>14?12.5:11}px Manrope,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(n,x,y+.5)}
+  for(const dy of [0,26,-26,48])if(text(f.name.toUpperCase(),x,y+dy,mf(`${f.col?800:600} ${ph()?11:12.5}px Manrope,sans-serif`),f.col?'#565d7e':'#82828a',taken))break}}
+function bubble(x,y,n,color,r){cx.beginPath();cx.arc(x,y,r,0,7);cx.lineWidth=6;cx.strokeStyle='#0000001c';cx.stroke();cx.fillStyle=TH?TH.bub:color;cx.fill();cx.lineWidth=TH?1.5:2.5;cx.strokeStyle=TH?TH.bubR:'#fff';cx.stroke();
+ cx.fillStyle=TH?TH.bubT:'#161a34';cx.font=mf(`800 ${r>19?14:r>14?12.5:11}px Manrope,sans-serif`);cx.textAlign='center';cx.textBaseline='middle';cx.fillText(n,x,y+.5)}
 const total=l=>[...new Set(l.map(g=>g.c))].reduce((s,c)=>s+C[c].q,0);
 const radius=n=>Math.min(ph()?23:30,11+Math.sqrt(n)*(ph()?.55:.7));
 function regions(taken){const by={};GL.forEach(g=>(by[regOf(g.c)]??=[]).push(g));
  for(const [n,l] of Object.entries(by)){const x=sx(M.reg[n][0]),y=sy(M.reg[n][1]),r=radius(total(l))+3;
   bubble(x,y,total(l),COL[n],r);taken.push([x-r,y-r,x+r,y+r]);drawn.push({x,y,r,list:l,type:'reg'});
-  text(({'Северная Америка':'С. Америка','Южная Америка':'Ю. Америка'})[n]||n,x,y+r+9,'800 12px Manrope,sans-serif','#161a34',taken,true)}}
+  text(({'Северная Америка':'С. Америка','Южная Америка':'Ю. Америка'})[n]||n,x,y+r+9,mf('800 12px Manrope,sans-serif'),'#161a34',taken,true)}}
 // greedy grouping of points that would sit on top of each other
 function group(items,dist){const out=[];for(const it of items){const x=sx(it.x),y=sy(it.y);let g=null;
   for(const o of out)if(Math.abs(o.x-x)<dist&&Math.abs(o.y-y)<dist&&(o.x-x)**2+(o.y-y)**2<dist*dist){g=o;break}
@@ -554,8 +695,8 @@ function thumb(g,x,y,r,ring){cx.save();cx.beginPath();cx.arc(x,y,r,0,7);cx.lineW
  if(sharp){const s=sharp.naturalWidth/6,j=g.k%36;cx.drawImage(sharp,(j%6)*s+s*.04,Math.floor(j/6)*s+s*.04,s*.92,s*.92,x-r,y-r,2*r,2*r)}
  else if(img){const j=m%64;cx.drawImage(img,(j%8)*72,Math.floor(j/8)*72,72,72,x-r,y-r,2*r,2*r)}
  else if(g.k===null){cx.strokeStyle='#8b90a3';cx.lineWidth=1.5;const u=r*.5;cx.strokeRect(x-u,y-u*.55,2*u,u*1.35);cx.beginPath();cx.arc(x,y+u*.12,u*.38,0,7);cx.stroke()}
- cx.restore();cx.beginPath();cx.arc(x,y,r,0,7);cx.lineWidth=ring?3.5:2;cx.strokeStyle=ring||COL[regOf(g.c)];cx.stroke()}
-function badge(x,y,n){cx.font='800 11px Manrope,sans-serif';const w=Math.max(18,cx.measureText(n).width+8);cx.beginPath();cx.roundRect?cx.roundRect(x-w/2,y-9,w,18,9):cx.rect(x-w/2,y-9,w,18);cx.fillStyle='#161a34';cx.fill();cx.lineWidth=1.5;cx.strokeStyle='#fff';cx.stroke();cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(n,x,y+.5)}
+ cx.restore();cx.beginPath();cx.arc(x,y,r,0,7);cx.lineWidth=ring?3.5:2;cx.strokeStyle=ring||(TH?TH.ring:COL[regOf(g.c)]);cx.stroke()}
+function badge(x,y,n){cx.font=mf('800 11px Manrope,sans-serif');const w=Math.max(18,cx.measureText(n).width+8);cx.beginPath();cx.roundRect?cx.roundRect(x-w/2,y-9,w,18,9):cx.rect(x-w/2,y-9,w,18);cx.fillStyle=TH?TH.badge:'#161a34';cx.fill();cx.lineWidth=1.5;cx.strokeStyle='#fff';cx.stroke();cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(n,x,y+.5)}
 const title=l=>{if(new Set(l.map(g=>g.n)).size>1)return C[l[0].c].n;const n=l[0].n.replace(/\s*(без надписи|без названия).*$/i,'');return n&&!/^(Стопка|С зайчиком|Надпись|Рог|Дракон|Иероглифы)/i.test(n)?n:C[l[0].c].n};
 function glassLayer(taken,k){
  const R=ph()?18:23,groups=group(places().map(p=>({...p,list:hi?p.list.filter(g=>g!==hi):p.list})).filter(p=>p.list.length),R*2.1);
@@ -568,10 +709,10 @@ function glassLayer(taken,k){
   if(o.list.length>1)badge(o.x+R*.75,o.y-R*.75,o.list.length)}
  for(const o of fans){const r=R*.92;o.list.forEach((g,i)=>{const a=i*2.4,d=i?r*1.75*Math.sqrt(i):0,x=o.x+Math.cos(a)*d,y=o.y+Math.sin(a)*d;
    thumb(g,x,y,r);taken.push([x-r,y-r,x+r,y+r]);drawn.push({x,y,r:r+2,list:o.list,at:i,type:'one'})});
-  const d=r*1.75*Math.sqrt(o.list.length-1)+r;text(title(o.list),o.x,o.y+d+9,'800 12px Manrope,sans-serif','#161a34',taken,true)}
+  const d=r*1.75*Math.sqrt(o.list.length-1)+r;text(title(o.list),o.x,o.y+d+9,mf('800 12px Manrope,sans-serif'),'#161a34',taken,true)}
  if(hi){const x=sx(hi.x),y=sy(hi.y),r=ph()?34:44;cx.beginPath();cx.arc(x,y,r+9,0,7);cx.fillStyle='#e6362b30';cx.fill();thumb(hi,x,y,r,'#e6362b');taken.push([x-r,y-r,x+r,y+r]);
-  drawn.push({x,y,r,list:[hi],type:'one'});text(hi.n,x,y+r+18,'800 14px Manrope,sans-serif','#161a34',taken,true)}
- if(k>=9)for(const o of drawn){if(o.at!==undefined||o.list[0]===hi)continue;const t=o.label||title(o.list),f=`800 ${ph()?11:12}px Manrope,sans-serif`;
+  drawn.push({x,y,r,list:[hi],type:'one'});text(hi.n,x,y+r+18,mf('800 14px Manrope,sans-serif'),'#161a34',taken,true)}
+ if(k>=9)for(const o of drawn){if(o.at!==undefined||o.list[0]===hi)continue;const t=o.label||title(o.list),f=mf(`800 ${ph()?11:12}px Manrope,sans-serif`);
   text(t,o.x,o.y+o.r+7,f,'#161a34',taken)}}
 let msgT;const say=s=>{const m=$('mapmsg');m.textContent=s;m.hidden=false;clearTimeout(msgT);msgT=setTimeout(()=>m.hidden=true,2600)};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -633,6 +774,12 @@ $('showmap').onclick=()=>{const k=list[pos];$('dlg').close();reset();
   go($('mapsec'),true);requestAnimationFrame(()=>{size(false);const u=MW/1000,t=T.k/u;zoomTo(g.x,g.y,Math.max(28,Math.min(t,120))*u,true)})})};
 openMap();
 spy();
+/* map button and list button get small line icons; redraw the map once the fonts are in */
+$('mapbtn').innerHTML=PIN+'<span>Карта</span>';
+$('menu').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Страны</span>';
+const redraw=()=>{baseKey='';globe=null;snap.T=null;draw();fitIntro()};
+document.fonts.ready.then(redraw);setTimeout(redraw,800);
+
 </script>
 </body>
 </html>
